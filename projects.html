@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Projects — Atamisa</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="CSS/about.css">
+  
+</head>
+<body class="about-page">
+  <header class="site-header about-header" id="top">
+    <a class="brand" href="index.html" aria-label="Atamisa home"><span class="brand-symbol"></span><strong>atamisa</strong></a>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+   <nav class="main-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="about-us.html">About Us</a>
+    <a href="businesses.html">Our Businesses</a>
+    <a href="projects.html">Our Projects</a>
+    <a href="contact.html">Contact Us</a>
+</nav>
+    <div class="header-actions">
+      <a class="phone-link" href="tel:+1890123456"><span class="phone-icon">◔</span><span>Call us: +1890 123456</span></a>
+      <a class="nav-cta" href="#">Get In Touch <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="about-hero" aria-labelledby="about-title">
+      <div class="about-hero-overlay"></div>
+      <div class="about-hero-content">
+        <h1 id="about-title">Our Projects</h1>
+        <nav class="about-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>•</span>
+          <span aria-current="page">Our Projects</span>
+        </nav>
+      </div>
+    </section>
+
+    <section class="projects-listing" aria-label="Available projects">
+      <div class="projects-listing-inner">
+        <form class="projects-filters" aria-label="Filter projects">
+          <label class="projects-filter">
+            <span class="visually-hidden">Project Type</span>
+            <select name="type" aria-label="Project Type">
+              <option value="">Project Type</option>
+              <option value="residence">Residence</option>
+              <option value="commercial">Commercial</option>
+            </select>
+            <svg aria-hidden="true" viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3" /></svg>
+          </label>
+
+          <label class="projects-filter">
+            <span class="visually-hidden">Project Location</span>
+            <select name="location" aria-label="Project Location">
+              <option value="">Project Location</option>
+              <option value="Chicago, Illinois">Chicago, Illinois</option>
+              <option value="Denver, Colorado">Denver, Colorado</option>
+              <option value="Los Angeles, California">Los Angeles, California</option>
+              <option value="Miami Beach, Florida">Miami Beach, Florida</option>
+              <option value="Naples, Florida">Naples, Florida</option>
+              <option value="Seattle, Washington">Seattle, Washington</option>
+            </select>
+            <svg aria-hidden="true" viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3" /></svg>
+          </label>
+
+          <label class="projects-filter">
+            <span class="visually-hidden">Project Budget</span>
+            <select name="budget" aria-label="Project Budget">
+              <option value="">Project Budget</option>
+              <option value="under-500">Under $500K</option>
+              <option value="500-1000">$500K - $1M</option>
+              <option value="over-1000">$1M and above</option>
+              <option value="unspecified">Unspecified</option>
+            </select>
+            <svg aria-hidden="true" viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3" /></svg>
+          </label>
+
+          <button class="projects-search" type="submit">
+            <svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.25" /><path d="m10.25 10.25 3 3" /></svg>
+            <span>Search</span>
+          </button>
+        </form>
+
+        <div class="projects-grid" aria-live="polite">
+          <article class="project-card" data-type="residence" data-location="Chicago, Illinois" data-budget="$400K - $1.2M" data-budget-min="400000" data-budget-max="1200000">
+            <img src="assets/images/property-wide.jpg" alt="The Palm Residence">
+            <span class="project-location">
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 14s5-4.1 5-8A5 5 0 0 0 3 6c0 3.9 5 8 5 8Z" /><circle cx="8" cy="6" r="1.6" /></svg>
+              Chicago, Illinois
+            </span>
+            <div class="project-card-gradient" aria-hidden="true"></div>
+            <h2 class="project-card-title">The Palm Residence</h2>
+          </article>
+
+          <article class="project-card" data-type="residence" data-location="Denver, Colorado" data-budget="$650K - $1.8M" data-budget-min="650000" data-budget-max="1800000">
+            <img src="assets/images/property-1.jpg" alt="Lakeview Villa">
+            <span class="project-location">
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 14s5-4.1 5-8A5 5 0 0 0 3 6c0 3.9 5 8 5 8Z" /><circle cx="8" cy="6" r="1.6" /></svg>
+              Denver, Colorado
+            </span>
+            <div class="project-card-gradient" aria-hidden="true"></div>
+            <h2 class="project-card-title">Lakeview Villa</h2>
+          </article>
+
+          <article class="project-card" data-type="residence" data-location="Los Angeles, California" data-budget="Unspecified">
+            <img src="assets/images/property-3.jpg" alt="The Orchid House">
+            <span class="project-location">
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 14s5-4.1 5-8A5 5 0 0 0 3 6c0 3.9 5 8 5 8Z" /><circle cx="8" cy="6" r="1.6" /></svg>
+              Los Angeles, California
+            </span>
+            <div class="project-card-gradient" aria-hidden="true"></div>
+            <h2 class="project-card-title">The Orchid House</h2>
+          </article>
+
+          <article class="project-card" data-type="commercial" data-location="Miami Beach, Florida" data-budget="Unspecified">
+            <img src="assets/images/insight-3.jpg" alt="Mixed-use development">
+            <span class="project-location">
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 14s5-4.1 5-8A5 5 0 0 0 3 6c0 3.9 5 8 5 8Z" /><circle cx="8" cy="6" r="1.6" /></svg>
+              Miami Beach, Florida
+            </span>
+            <div class="project-card-gradient" aria-hidden="true"></div>
+            <h2 class="project-card-title">Mixed-Use Development</h2>
+          </article>
+
+          <article class="project-card" data-type="residence" data-location="Naples, Florida" data-budget="Unspecified">
+            <img src="assets/images/faq.jpg" alt="Greenview Apartments">
+            <span class="project-location">
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 14s5-4.1 5-8A5 5 0 0 0 3 6c0 3.9 5 8 5 8Z" /><circle cx="8" cy="6" r="1.6" /></svg>
+              Naples, Florida
+            </span>
+            <div class="project-card-gradient" aria-hidden="true"></div>
+            <h2 class="project-card-title">Greenview Apartments</h2>
+          </article>
+
+          <article class="project-card" data-type="commercial" data-location="Seattle, Washington" data-budget="Unspecified">
+            <img src="assets/images/valuation.jpg" alt="Premier Office Tower">
+            <span class="project-location">
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 14s5-4.1 5-8A5 5 0 0 0 3 6c0 3.9 5 8 5 8Z" /><circle cx="8" cy="6" r="1.6" /></svg>
+              Seattle, Washington
+            </span>
+            <div class="project-card-gradient" aria-hidden="true"></div>
+            <h2 class="project-card-title">Premier Office Tower</h2>
+          </article>
+        </div>
+
+        <p class="projects-empty" role="status" hidden>No projects match your filters.</p>
+        <nav class="projects-pagination" aria-label="Project pages"></nav>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-marquee" aria-hidden="true">
+      <div class="footer-marquee-track">
+        <div class="footer-marquee-group">
+          <span>Grow Your Real Estate Business</span><b>✳</b>
+          <span>Grow Your Real Estate Business</span><b>✳</b>
+        </div>
+        <div class="footer-marquee-group" aria-hidden="true">
+          <span>Grow Your Real Estate Business</span><b>✳</b>
+          <span>Grow Your Real Estate Business</span><b>✳</b>
+        </div>
+      </div>
+    </div>
+    <div class="footer-panel">
+      <div class="footer-inner">
+        <div class="footer-brand-column">
+          <a class="footer-brand" href="index.html#top" aria-label="Atamisa home"><span class="brand-symbol"></span><strong>atamisa</strong></a>
+          <p>Follow Us:</p>
+          <div class="footer-social" role="group" aria-label="Social media">
+            <span class="footer-social-icon" role="img" aria-label="Facebook">f</span>
+            <span class="footer-social-icon" role="img" aria-label="X">X</span>
+            <span class="footer-social-icon" role="img" aria-label="Instagram">◎</span>
+            <span class="footer-social-icon" role="img" aria-label="Pinterest">p</span>
+          </div>
+          <small>Copyright © 2026 Atamisa. All rights reserved<br>Template Designed by <strong>Opal_WP</strong></small>
+        </div>
+        <div class="footer-column">
+          <h3><i></i>Quick Links</h3>
+          <nav aria-label="Quick links">
+            <a href="index.html#top">Overview</a><a href="index.html#properties">Features</a><a href="businesses.html">Solutions</a><span>Tutorials</span><span>Pricing</span>
+          </nav>
+        </div>
+        <div class="footer-column">
+          <h3><i></i>Company</h3>
+          <nav aria-label="Company">
+            <a href="about-us.html">About Us</a><span>Careers</span><span>News</span><span>Media Kit</span><a href="contact.html">Contact</a>
+          </nav>
+        </div>
+        <div class="footer-column">
+          <h3><i></i>Resources</h3>
+          <nav aria-label="Resources">
+            <span>Blog</span><span>Help Center</span><span>Tutorials</span><a href="contact.html">Support</a><a href="businesses.html">Services</a>
+          </nav>
+        </div>
+        <div class="footer-column">
+          <h3><i></i>Collaborate</h3>
+          <nav aria-label="Collaborate">
+            <span>Partners</span><span>Partners Program</span><span>Affiliate Program</span><span>Community</span><span>HR Partner Program</span>
+          </nav>
+        </div>
+      </div>
+    </div>
+    
+      <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 13V3m-4 4 4-4 4 4" /></svg>
+    </a>
+  </footer>
+
+  <script src="js/about.js"></script>
+</body>
+</html>
