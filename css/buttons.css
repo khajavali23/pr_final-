@@ -1,0 +1,284 @@
+:root {
+  --button-height: 46px;
+  --button-radius: 5px;
+  --button-font: var(--font-body);
+  --button-font-size: 14px;
+  --button-font-weight: 600;
+  --button-transition-duration: 280ms;
+  --button-transition-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --button-primary-background: var(--lime);
+  --button-primary-hover-background: #e99c18;
+  --button-primary-foreground: var(--ink);
+  --button-border: rgba(32, 35, 31, 0.28);
+  --button-focus-ring: rgba(245, 166, 35, 0.55);
+  --button-hover-shadow: 0 7px 18px rgba(32, 35, 31, 0.14);
+}
+
+.button-primary,
+.button-secondary {
+  height: var(--button-height);
+  min-height: var(--button-height);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--button-radius);
+  font-family: var(--button-font);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color var(--button-transition-duration) var(--button-transition-easing),
+    background-color var(--button-transition-duration) var(--button-transition-easing),
+    border-color var(--button-transition-duration) var(--button-transition-easing),
+    box-shadow var(--button-transition-duration) var(--button-transition-easing),
+    transform var(--button-transition-duration) var(--button-transition-easing);
+}
+
+.button-primary {
+  border-color: var(--button-primary-background);
+  background: var(--button-primary-background);
+  color: var(--button-primary-foreground);
+}
+
+.button-primary:hover:not(:disabled) {
+  border-color: var(--button-primary-hover-background);
+  background: var(--button-primary-hover-background);
+  color: var(--button-primary-foreground);
+  box-shadow: var(--button-hover-shadow);
+  transform: translateY(-2px);
+}
+
+.button-secondary {
+  border-color: var(--button-border);
+  background: transparent;
+  color: inherit;
+}
+
+.button-secondary:hover:not(:disabled) {
+  border-color: var(--button-primary-background);
+  background: rgba(245, 166, 35, 0.08);
+  color: inherit;
+  box-shadow: var(--button-hover-shadow);
+  transform: translateY(-2px);
+}
+
+.button-primary:active:not(:disabled),
+.button-secondary:active:not(:disabled) {
+  box-shadow: none;
+  transform: translateY(0) scale(0.985);
+}
+
+.button-primary:focus-visible,
+.button-secondary:focus-visible,
+button:focus-visible,
+a[role="button"]:focus-visible {
+  outline: 2px solid var(--button-focus-ring);
+  outline-offset: 3px;
+}
+
+.header-actions .nav-cta.button-primary {
+  padding-inline: 20px;
+}
+
+.hero-arrow:focus-visible,
+.about-intro-arrow:focus-visible,
+.about-dedicated-back:focus-visible,
+.contact-back-to-top:focus-visible,
+.faq-back-to-top:focus-visible,
+.footer-back-to-top:focus-visible,
+.back-to-top:focus-visible {
+  outline: 2px solid var(--button-focus-ring);
+  outline-offset: 3px;
+}
+
+.valuation-tabs button,
+.lakeview-gallery-tabs button,
+.projects-page-button,
+.lakeview-view-all {
+  font-family: var(--button-font);
+  font-weight: var(--button-font-weight);
+  transition:
+    color var(--button-transition-duration) var(--button-transition-easing),
+    background-color var(--button-transition-duration) var(--button-transition-easing),
+    border-color var(--button-transition-duration) var(--button-transition-easing),
+    box-shadow var(--button-transition-duration) var(--button-transition-easing),
+    transform var(--button-transition-duration) var(--button-transition-easing);
+}
+
+.valuation-tabs button,
+.lakeview-gallery-tabs button {
+  min-height: var(--button-height);
+  padding-inline: 20px;
+  border-radius: var(--button-radius);
+  font-size: var(--button-font-size);
+}
+
+.valuation-tabs button:hover:not(:disabled),
+.lakeview-gallery-tabs button:hover:not(:disabled),
+.projects-page-button:hover:not(:disabled),
+.lakeview-view-all:hover:not(:disabled) {
+  box-shadow: var(--button-hover-shadow);
+  transform: translateY(-2px);
+}
+
+.valuation-tabs button:active:not(:disabled),
+.lakeview-gallery-tabs button:active:not(:disabled),
+.projects-page-button:active:not(:disabled),
+.lakeview-view-all:active:not(:disabled) {
+  box-shadow: none;
+  transform: translateY(0) scale(0.985);
+}
+
+.projects-page-button {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 11px;
+  outline-offset: 3px;
+}
+
+button:not(.lakeview-photo),
+a[role="button"] {
+  font-family: var(--button-font);
+}
+
+button:not(.lakeview-photo) {
+  transition:
+    color var(--button-transition-duration) var(--button-transition-easing),
+    background-color var(--button-transition-duration) var(--button-transition-easing),
+    border-color var(--button-transition-duration) var(--button-transition-easing),
+    box-shadow var(--button-transition-duration) var(--button-transition-easing),
+    transform var(--button-transition-duration) var(--button-transition-easing),
+    opacity var(--button-transition-duration) var(--button-transition-easing),
+    visibility var(--button-transition-duration) var(--button-transition-easing);
+}
+
+button:not(.lakeview-photo):not(:disabled):hover {
+  box-shadow: var(--button-hover-shadow);
+  transform: translateY(-2px);
+}
+
+.business-service:hover {
+  background-color: rgba(245, 166, 35, 0.05);
+}
+
+.faq-item button {
+  transition:
+    height 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    color var(--button-transition-duration) var(--button-transition-easing),
+    background-color var(--button-transition-duration) var(--button-transition-easing),
+    box-shadow var(--button-transition-duration) var(--button-transition-easing),
+    transform var(--button-transition-duration) var(--button-transition-easing);
+}
+
+.faq-item button:hover {
+  background-color: rgba(255, 255, 255, 0.025);
+}
+
+button:not(.lakeview-photo):active:not(:disabled) {
+  box-shadow: none;
+  transform: translateY(0) scale(0.985);
+}
+
+.business-service:focus-visible,
+.lakeview-photo:focus-visible {
+  outline: 2px solid var(--button-focus-ring);
+  outline-offset: 3px;
+}
+
+.business-service:active {
+  color: var(--lime);
+}
+
+.back-to-top:hover,
+.footer-back-to-top:hover,
+.faq-back-to-top:hover,
+.contact-back-to-top:hover,
+.about-dedicated-back:hover,
+.about-intro-arrow:hover,
+.hero-arrow:hover,
+.testimonial-controls button:hover,
+.testimonial-prev:hover,
+.testimonial-next:hover,
+.lakeview-lightbox-close:hover,
+.lakeview-lightbox-nav:hover {
+  box-shadow: var(--button-hover-shadow);
+}
+
+.about-dedicated-back,
+.contact-back-to-top,
+.faq-back-to-top,
+.footer-back-to-top,
+.about-intro-arrow {
+  transition:
+    background-color var(--button-transition-duration) var(--button-transition-easing),
+    box-shadow var(--button-transition-duration) var(--button-transition-easing),
+    transform var(--button-transition-duration) var(--button-transition-easing);
+}
+
+.about-dedicated-back:hover,
+.contact-back-to-top:hover,
+.faq-back-to-top:hover,
+.footer-back-to-top:hover,
+.about-intro-arrow:hover {
+  transform: translateY(-2px);
+}
+
+.hero-arrow {
+  translate: 0 0;
+  transition: translate var(--button-transition-duration) var(--button-transition-easing);
+}
+
+.hero-arrow:hover {
+  translate: 0 -2px;
+}
+
+.back-to-top:active,
+.footer-back-to-top:active,
+.faq-back-to-top:active,
+.contact-back-to-top:active,
+.about-dedicated-back:active,
+.about-intro-arrow:active,
+.hero-arrow:active,
+.testimonial-controls button:active,
+.testimonial-prev:active,
+.testimonial-next:active,
+.lakeview-lightbox-close:active,
+.lakeview-lightbox-nav:active {
+  transform: scale(0.97);
+}
+
+.hero-arrow:active {
+  translate: 0 0;
+}
+
+.contact-message-submit:disabled {
+  cursor: wait;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button-primary,
+  .button-secondary,
+  .valuation-tabs button,
+  .lakeview-gallery-tabs button,
+  .projects-page-button,
+  .lakeview-view-all,
+  .about-dedicated-back,
+  .contact-back-to-top,
+  .faq-back-to-top,
+  .footer-back-to-top,
+  .about-intro-arrow,
+  .hero-arrow,
+  button {
+    transition-duration: 1ms;
+  }
+}

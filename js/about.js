@@ -2,19 +2,29 @@ const header = document.querySelector('.about-header');
 const menuToggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.main-nav');
 
-menuToggle?.addEventListener('click', () => {
-  const open = menuToggle.classList.toggle('active');
-  nav.classList.toggle('open', open);
-  menuToggle.setAttribute('aria-expanded', String(open));
-});
+if (menuToggle && nav) {
+  const setMenuOpen = open => {
+    menuToggle.classList.toggle('active', open);
+    nav.classList.toggle('open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
 
-nav?.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    menuToggle?.classList.remove('active');
-    nav.classList.remove('open');
-    menuToggle?.setAttribute('aria-expanded', 'false');
+  menuToggle.addEventListener('click', () => {
+    setMenuOpen(!nav.classList.contains('open'));
   });
-});
+
+  nav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      setMenuOpen(false);
+      menuToggle.focus();
+    }
+  });
+}
 
 window.addEventListener('scroll', () => {
   header?.classList.toggle('scrolled', window.scrollY > 40);
@@ -131,27 +141,13 @@ if (projectsListing) {
   const pagination = projectsListing.querySelector('.projects-pagination');
   const pageSize = 6;
   let currentPage = 1;
-  let appliedFilters = { type: '', location: '', budget: '' };
-
-  const matchesBudget = (project, budget) => {
-    const min = Number(project.dataset.budgetMin);
-    const max = Number(project.dataset.budgetMax);
-    const hasBudget = Number.isFinite(min) && Number.isFinite(max);
-
-    if (budget === 'unspecified') return project.dataset.budget === 'Unspecified';
-    if (!budget) return true;
-    if (!hasBudget) return false;
-    if (budget === 'under-500') return min <= 500000;
-    if (budget === '500-1000') return min <= 1000000 && max >= 500000;
-    if (budget === 'over-1000') return max >= 1000000;
-    return false;
-  };
+  let appliedFilters = { type: '', location: '', area: '' };
 
   const renderProjects = () => {
     const matchingProjects = projectCards.filter(project => (
       (!appliedFilters.type || project.dataset.type === appliedFilters.type)
       && (!appliedFilters.location || project.dataset.location === appliedFilters.location)
-      && matchesBudget(project, appliedFilters.budget)
+      && (!appliedFilters.area || project.dataset.area === appliedFilters.area)
     ));
     const pageCount = Math.ceil(matchingProjects.length / pageSize);
     currentPage = pageCount ? Math.min(currentPage, pageCount) : 0;
@@ -166,7 +162,7 @@ if (projectsListing) {
 
     for (let page = 1; page <= pageCount; page += 1) {
       const pageButton = document.createElement('button');
-      pageButton.className = 'projects-page-button';
+      pageButton.className = 'projects-page-button button-secondary';
       pageButton.type = 'button';
       pageButton.dataset.page = String(page);
       pageButton.textContent = String(page);
@@ -177,7 +173,7 @@ if (projectsListing) {
 
     if (pageCount) {
       const nextButton = document.createElement('button');
-      nextButton.className = 'projects-page-button projects-page-next';
+      nextButton.className = 'projects-page-button projects-page-next button-secondary';
       nextButton.type = 'button';
       nextButton.dataset.action = 'next';
       nextButton.textContent = '›';
@@ -193,7 +189,7 @@ if (projectsListing) {
     appliedFilters = {
       type: filters.get('type') || '',
       location: filters.get('location') || '',
-      budget: filters.get('budget') || ''
+      area: filters.get('area') || ''
     };
     currentPage = 1;
     renderProjects();
@@ -210,7 +206,10 @@ if (projectsListing) {
     }
 
     renderProjects();
-    projectGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    projectGrid.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start'
+    });
   });
 
   renderProjects();
@@ -342,3 +341,20 @@ if (lakeviewGallery) {
     if (event.key === 'ArrowRight') showPhoto(activePhotoIndex + 1);
   });
 }
+
+  const backToTop = document.getElementById("backToTop");
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 400) {
+      backToTop.classList.add("show");
+    } else {
+      backToTop.classList.remove("show");
+    }
+  });
+
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    });
+  });

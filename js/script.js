@@ -3,16 +3,26 @@ const menuToggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.main-nav');
 
 menuToggle.addEventListener('click', () => {
-  const open = menuToggle.classList.toggle('active');
-  nav.classList.toggle('open', open);
-  menuToggle.setAttribute('aria-expanded', String(open));
+  setMenuOpen(!nav.classList.contains('open'));
 });
 
+function setMenuOpen(open) {
+  menuToggle.classList.toggle('active', open);
+  nav.classList.toggle('open', open);
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+
 nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  menuToggle.classList.remove('active');
-  nav.classList.remove('open');
-  menuToggle.setAttribute('aria-expanded', 'false');
+  setMenuOpen(false);
 }));
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    setMenuOpen(false);
+    menuToggle.focus();
+  }
+});
 
 window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 40), { passive:true });
 
@@ -40,36 +50,18 @@ document.querySelectorAll('.reveal').forEach(element => {
   observer.observe(element);
 });
 
-document.querySelectorAll('.project-toggle').forEach(button => {
-  button.addEventListener('click', () => {
-    const item = button.closest('.project-feature');
-    const wasOpen = item.classList.contains('is-open');
-    document.querySelectorAll('.project-feature').forEach(feature => {
-      feature.classList.remove('is-open');
-      const toggle = feature.querySelector('.project-toggle');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.querySelector('i').textContent = '+';
-    });
-    if (!wasOpen) {
-      item.classList.add('is-open');
-      button.setAttribute('aria-expanded', 'true');
-      button.querySelector('i').textContent = '−';
-    }
-  });
-});
-
 const testimonials = [
   {
-    quote: 'The team was incredibly professional and supportive, making my home-buying journey smooth, enjoyable, and completely stress-free from start to finish.',
-    name: 'Alex Becher',
-    role: 'Art Director',
-    image: 'assets/images/person-3.jpg'
+    quote: 'A Concrete That Withstands Time. Quality-focused ready-mix concrete, supplied to client requirements with reliability and timely service.',
+    name: 'PR CONMIX PVT. LTD.',
+    role: 'A PR Ventures business',
+    image: 'assets/images/pr-conmix-truck.png'
   },
   {
-    quote: 'Every detail was handled with care and clarity. Their local knowledge and thoughtful guidance helped us find a home we love.',
-    name: 'Emma Wilson',
-    role: 'Property Buyer',
-    image: 'assets/images/person-1.jpg'
+    quote: 'Customized concrete mixes are provided based on client requirements and project specifications.',
+    name: 'PR CONMIX PVT. LTD.',
+    role: 'Ready-Mix Concrete',
+    image: 'assets/images/pr-ventures-site-branding.png'
   }
 ];
 let testimonialIndex = 0;
@@ -106,7 +98,19 @@ document.querySelectorAll('.valuation-tabs button').forEach(button => {
 document.querySelectorAll('.faq-item button').forEach(button => {
   button.addEventListener('click', () => {
     const item = button.closest('.faq-item');
-    const open = item.classList.toggle('is-open');
+    const open = !item.classList.contains('is-open');
+    const accordion = item.closest('.accordion');
+
+    if (open) {
+      accordion.querySelectorAll('.faq-item.is-open').forEach(openItem => {
+        openItem.classList.remove('is-open');
+        const openButton = openItem.querySelector('button');
+        openButton.setAttribute('aria-expanded', 'false');
+        openButton.querySelector('i').textContent = '+';
+      });
+    }
+
+    item.classList.toggle('is-open', open);
     button.setAttribute('aria-expanded', String(open));
     button.querySelector('i').textContent = open ? '−' : '+';
   });
@@ -117,6 +121,11 @@ const countObserver = new IntersectionObserver(entries => {
     if (!entry.isIntersecting) return;
     const el = entry.target;
     const target = Number(el.dataset.count);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.textContent = String(target);
+      countObserver.unobserve(el);
+      return;
+    }
     const start = performance.now();
     const duration = 900;
     function tick(now) {
@@ -132,21 +141,36 @@ document.querySelectorAll('.count').forEach(el => countObserver.observe(el));
 
 const form = document.querySelector('.contact-form');
 const status = form.querySelector('.form-status');
+form.querySelectorAll('[required]').forEach(field => {
+  field.addEventListener('input', () => {
+    if (field.checkValidity()) {
+      field.classList.remove('invalid');
+      field.removeAttribute('aria-invalid');
+    }
+  });
+});
 form.addEventListener('submit', event => {
   event.preventDefault();
   const required = [...form.querySelectorAll('[required]')];
   let valid = true;
+  let firstInvalid;
   required.forEach(field => {
     const isValid = field.checkValidity();
     field.classList.toggle('invalid', !isValid);
-    if (!isValid) valid = false;
+    if (!isValid) {
+      valid = false;
+      field.setAttribute('aria-invalid', 'true');
+      firstInvalid ??= field;
+    } else {
+      field.removeAttribute('aria-invalid');
+    }
   });
   if (!valid) {
     status.textContent = 'Please complete the required fields.';
+    firstInvalid.focus();
     return;
   }
-  status.textContent = 'Thank you. Your inquiry has been received.';
-  form.reset();
+  status.textContent = 'Your inquiry could not be sent because no submission service is configured. Please contact PR CONMIX by phone or email.';
 });
 
 const teamGrid = document.querySelector('.team-grid');
@@ -251,3 +275,23 @@ if (teamGrid) {
     scheduleAutoplay();
   }
 }
+
+
+
+
+  const backToTop = document.getElementById("backToTop");
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 400) {
+      backToTop.classList.add("show");
+    } else {
+      backToTop.classList.remove("show");
+    }
+  });
+
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    });
+  });

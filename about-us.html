@@ -3,15 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us — Atamisa</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <meta name="description" content="Learn about PR Ventures, its ready-mix concrete business PR CONMIX, and its real estate development portfolio.">
+  <title>About PR Ventures | Our Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="CSS/about.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/buttons.css">
   
 </head>
 <body class="about-page">
   <header class="site-header about-header" id="top">
-    <a class="brand" href="index.html" aria-label="Atamisa home"><span class="brand-symbol"></span><strong>atamisa</strong></a>
+    <a class="brand" href="index.html" aria-label="PR Ventures home"><img class="brand-logo" src="assets/images/pr-ventures-logo.png" alt="PR Ventures — Building Beyond Boundaries"></a>
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
    <nav class="main-nav" aria-label="Main navigation">
     <a href="index.html">Home</a>
@@ -21,8 +25,8 @@
     <a href="contact.html">Contact Us</a>
 </nav>
     <div class="header-actions">
-      <a class="phone-link" href="tel:+1890123456"><span class="phone-icon">◔</span><span>Call us: +1890 123456</span></a>
-      <a class="nav-cta" href="#">Get In Touch <span>↗</span></a>
+      
+      <a class="nav-cta button-primary" href="contact.html">Get In Touch <i data-lucide="arrow-up-right"></i></a>
     </div>
   </header>
 
@@ -31,39 +35,52 @@
       <div class="about-hero-overlay"></div>
       <div class="about-hero-content">
         <h1 id="about-title">About Us</h1>
-        <nav class="about-breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Home</a>
-          <span>•</span>
-          <span aria-current="page">About Us</span>
-        </nav>
+       <nav class="about-breadcrumb" aria-label="Breadcrumb">
+  <a href="index.html">
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>
+    </svg>
+    Home
+  </a>
+
+  <span class="breadcrumb-divider">
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="m9 18 6-6-6-6"/>
+    </svg>
+  </span>
+
+  <span class="breadcrumb-current" aria-current="page">
+    About Us
+  </span>
+</nav>
       </div>
     </section>
 
-    <section class="about-intro" aria-label="About our property">
+    <section class="about-intro" aria-label="About PR Ventures">
       <div class="about-intro-grid">
         <div class="about-sketch reveal">
-          <img src="assets/images/architecture-sketch.svg" alt="Architectural sketch of a modern residence">
+          <img src="assets/images/pr-ventures-office.png" alt="PR Ventures reception and company identity" loading="lazy" decoding="async">
         </div>
         <div class="about-intro-copy reveal">
-          <p class="about-section-eyebrow"><span></span>About The Property</p>
-          <h2>Inspiring Modern<br>Lives Through Quality<br>Properties.</h2>
+          <p class="about-section-eyebrow"><span></span>About PR Ventures</p>
+          <h2>A Parent Group<br>Moving Ventures<br>Forward.</h2>
           <div class="about-intro-bottom">
-            <p>Your trusted partner in real estate, offering tailored single property solutions with creativity, precision, and commitment to excellence.</p>
-            <a href="#" class="about-intro-arrow" aria-label="Explore properties">↗</a>
+            <p>PR Ventures brings together PR CONMIX ready-mix concrete and a growing portfolio of real estate developments.</p>
+            <a href="businesses.html" class="about-intro-arrow" aria-label="Explore PR CONMIX"><i data-lucide="arrow-up-right"></i></a>
           </div>
         </div>
       </div>
       <div class="about-marquee" aria-hidden="true">
         <div class="about-marquee-track">
           <div class="about-marquee-group">
-            <span>Grow Your Real Estate Business</span>
+            <span>Building Beyond Boundaries</span>
             <b>✽</b>
-            <span>Grow Your Real Estate Business</span>
+            <span>Building Beyond Boundaries</span>
           </div>
           <div class="about-marquee-group" aria-hidden="true">
-            <span>Grow Your Real Estate Business</span>
+            <span>Building Beyond Boundaries</span>
             <b>✽</b>
-            <span>Grow Your Real Estate Business</span>
+            <span>Building Beyond Boundaries</span>
           </div>
         </div>
       </div>
@@ -72,36 +89,36 @@
       <div class="business-services-content">
         <header class="business-services-heading">
           <div>
-            <p class="business-services-eyebrow"><span></span>Explore Our Services</p>
-            <h2 id="business-services-title">Experience Trusted<br>Real Solutions</h2>
+            <p class="business-services-eyebrow"><span></span>Our Businesses</p>
+            <h2 id="business-services-title">Businesses &amp;<br>Developments</h2>
           </div>
-          <a class="business-services-cta" href="#business-services-list">View All Services <span>↗</span></a>
+          <a class="business-services-cta button-primary" href="projects.html">View Our Projects <i data-lucide="arrow-up-right"></i></a>
         </header>
 
         <div class="business-services-list" id="business-services-list" role="group" aria-label="Our services">
           <div class="business-services-preview" aria-hidden="true">
-            <img src="assets/images/team-1.jpg" alt="">
-            <img src="assets/images/team-1.jpg" alt="">
+            <img src="assets/images/pr-conmix-truck.png" alt="" loading="lazy" decoding="async">
+            <img src="assets/images/pr-ventures-site-branding.png" alt="" loading="lazy" decoding="async">
           </div>
-          <button class="business-service" type="button" data-preview-image="assets/images/team-1.jpg" aria-pressed="false">
+          <button class="business-service" type="button" data-preview-image="assets/images/pr-conmix-truck.png" aria-pressed="false">
             <span class="business-service-number" aria-hidden="true">01 /</span>
-            <span class="business-service-title">Legal Assistance</span>
-            <span class="business-service-description">Support with contracts, financing, and documentation to ensure smooth transactions.</span>
+            <span class="business-service-title">PR CONMIX PVT. LTD.</span>
+            <span class="business-service-description">Ready-mix concrete in M10, M15, M20, M25 and M30 grades, with customized mixes available.</span>
           </button>
-          <button class="business-service" type="button" data-preview-image="assets/images/property-wide.jpg" aria-pressed="false">
+          <button class="business-service" type="button" data-preview-image="assets/images/pr-ventures-site-branding.png" aria-pressed="false">
             <span class="business-service-number" aria-hidden="true">02 /</span>
-            <span class="business-service-title">Market Analysis</span>
-            <span class="business-service-description">Accurate property appraisals and insights to help clients make informed decisions.</span>
+            <span class="business-service-title">Real Estate Developments</span>
+            <span class="business-service-description">The portfolio includes completed project DYULOKA and the Farmland &amp; Villa Project.</span>
           </button>
-          <button class="business-service" type="button" data-preview-image="assets/images/interior.jpg" aria-pressed="false">
+          <button class="business-service" type="button" data-preview-image="assets/images/pr-ventures-office.png" aria-pressed="false">
             <span class="business-service-number" aria-hidden="true">03 /</span>
-            <span class="business-service-title">Rental &amp; Leasing</span>
-            <span class="business-service-description">Connecting tenants with ideal rental properties and assisting landlords.</span>
+            <span class="business-service-title">Ongoing Development</span>
+            <span class="business-service-description">A proposed farmland and villa community near Tondebavi, Gowribidanur Taluk.</span>
           </button>
-          <button class="business-service" type="button" data-preview-image="assets/images/property-3.jpg" aria-pressed="false">
+          <button class="business-service" type="button" data-preview-image="assets/images/pr-ventures-pickup.png" aria-pressed="false">
             <span class="business-service-number" aria-hidden="true">04 /</span>
-            <span class="business-service-title">Real Estate Investment</span>
-            <span class="business-service-description">Expert guidance on profitable property investments and portfolio growth.</span>
+            <span class="business-service-title">Future Ventures</span>
+            <span class="business-service-description">Additional projects will be shared as they are introduced by PR Ventures.</span>
           </button>
         </div>
       </div>
@@ -111,31 +128,31 @@
     <section class="about-process" aria-label="How we work">
       <div class="about-process-grid">
         <div class="about-process-copy">
-          <p class="about-process-eyebrow"><span></span>How We Work</p>
-          <h2>Understand How<br>We Build Success</h2>
-          <p class="about-process-description">We combine strategic planning, market expertise, and client collaboration to create impactful real estate solutions that drive growth, ensure quality, and deliver long-term success.</p>
-          <a class="about-process-cta" href="#">Join Us Now <span>↗</span></a>
+          <p class="about-process-eyebrow"><span></span>Our Approach</p>
+          <h2>Quality. Reliability.<br>Timely Service.</h2>
+          <p class="about-process-description">PR CONMIX focuses on quality-led ready-mix concrete, reliable delivery, modern machinery, experienced personnel and solutions shaped around project requirements.</p>
+          <a class="about-process-cta button-primary" href="businesses.html">Explore PR CONMIX <i data-lucide="arrow-up-right"></i></a>
           <div class="about-process-visual">
             <div class="process-house-backdrop"></div>
-            <img src="assets/images/process-house.jpg" alt="Modern residential property">
+            <img src="assets/images/pr-conmix-truck.png" alt="PR CONMIX branded concrete supply truck at a construction site" loading="lazy" decoding="async">
           </div>
         </div>
         <div class="about-process-list ">
           <article class="process-card">
             <span class="process-number">01</span>
-            <div><h3>Initial Consultation</h3><p>We discuss your goals, define priorities, and create a personalized plan for success.</p></div>
+            <div><h3>Understand Requirements</h3><p>Concrete mixes are considered against client requirements and project specifications.</p></div>
           </article>
           <article class="process-card">
             <span class="process-number">02</span>
-            <div><h3>Market Research</h3><p>We analyze market trends and locations to find the best property opportunities available.</p></div>
+            <div><h3>Quality Assurance</h3><p>Production focuses on maintaining consistent concrete quality.</p></div>
           </article>
           <article class="process-card">
             <span class="process-number">03</span>
-            <div><h3>Project Execution</h3><p>Our team manages all details efficiently, ensuring quality, transparency, and timely completion.</p></div>
+            <div><h3>Modern Machinery</h3><p>Efficient equipment and production infrastructure support operations.</p></div>
           </article>
           <article class="process-card">
             <span class="process-number">04</span>
-            <div><h3>Final Delivery</h3><p>We deliver finished projects flawlessly, exceeding expectations and ensuring complete client satisfaction.</p></div>
+            <div><h3>Timely Supply</h3><p>Experienced personnel support reliable and prompt supply to construction sites.</p></div>
           </article>
         </div>
       </div>
@@ -145,21 +162,21 @@
     <section class="about-dedicated" aria-label="What we do">
       <div class="about-dedicated-overlay"></div>
       <div class="about-dedicated-content">
-        <p class="about-dedicated-eyebrow"><span></span>What We Do</p>
-        <h2>We Are Dedicated<br>Professionals Shaping<br>Exceptional Real Estate<br>Experiences.</h2>
+        <p class="about-dedicated-eyebrow"><span></span>PR Ventures Portfolio</p>
+        <h2>Concrete Supply. Real Estate Projects. Future Ventures.</h2>
       </div>
       <div class="about-stats-grid">
         <article>
-          <p><span></span>Property Deliver</p>
-          <strong>985+</strong>
+          <p><span></span>RMC Grades</p>
+          <strong>5</strong>
         </article>
         <article>
-          <p><span></span>Total Agents</p>
-          <strong>90+</strong>
+          <p><span></span>Villa Plots Planned</p>
+          <strong>9</strong>
         </article>
         <article>
-          <p><span></span>Happy Clients</p>
-          <strong>65K+</strong>
+          <p><span></span>Completed Project</p>
+          <strong>1</strong>
         </article>
       </div>
       <a class="about-dedicated-back" href="#top" aria-label="Back to top">↑</a>
@@ -170,59 +187,77 @@
     <div class="footer-marquee" aria-hidden="true">
       <div class="footer-marquee-track">
         <div class="footer-marquee-group">
-          <span>Grow Your Real Estate Business</span><b>✳</b>
-          <span>Grow Your Real Estate Business</span><b>✳</b>
+          <span>Building Beyond Boundaries</span><b>✳</b>
+          <span>Building Beyond Boundaries</span><b>✳</b>
         </div>
         <div class="footer-marquee-group" aria-hidden="true">
-          <span>Grow Your Real Estate Business</span><b>✳</b>
-          <span>Grow Your Real Estate Business</span><b>✳</b>
+          <span>Building Beyond Boundaries</span><b>✳</b>
+          <span>Building Beyond Boundaries</span><b>✳</b>
         </div>
       </div>
     </div>
     <div class="footer-panel">
       <div class="footer-inner">
         <div class="footer-brand-column">
-          <a class="footer-brand" href="index.html#top" aria-label="Atamisa home"><span class="brand-symbol"></span><strong>atamisa</strong></a>
-          <p>Follow Us:</p>
-          <div class="footer-social" role="group" aria-label="Social media">
-            <span class="footer-social-icon" role="img" aria-label="Facebook">f</span>
-            <span class="footer-social-icon" role="img" aria-label="X">X</span>
-            <span class="footer-social-icon" role="img" aria-label="Instagram">◎</span>
-            <span class="footer-social-icon" role="img" aria-label="Pinterest">p</span>
-          </div>
-          <small>Copyright © 2026 Atamisa. All rights reserved<br>Template Designed by <strong>Opal_WP</strong></small>
+          <a class="footer-brand" href="index.html#top" aria-label="PR Ventures home"><img class="brand-logo" src="assets/images/pr-ventures-logo.png" alt="PR Ventures"></a>
+          <p>Building Beyond Boundaries</p>
+          <small>PR Ventures<br>PR CONMIX PVT. LTD.</small>
         </div>
         <div class="footer-column">
           <h3><i></i>Quick Links</h3>
           <nav aria-label="Quick links">
-            <a href="index.html#top">Overview</a><a href="index.html#properties">Features</a><a href="businesses.html">Solutions</a><span>Tutorials</span><span>Pricing</span>
+            <a href="index.html#top">Home</a><a href="about-us.html">About PR Ventures</a><a href="businesses.html">Our Businesses</a>
           </nav>
         </div>
         <div class="footer-column">
           <h3><i></i>Company</h3>
           <nav aria-label="Company">
-            <a href="about-us.html">About Us</a><span>Careers</span><span>News</span><span>Media Kit</span><a href="contact.html">Contact</a>
+            <a href="projects.html">Our Projects</a><a href="projects/lakeview.html">Farmland &amp; Villa Project</a><a href="contact.html">Contact Us</a>
           </nav>
         </div>
         <div class="footer-column">
           <h3><i></i>Resources</h3>
           <nav aria-label="Resources">
-            <span>Blog</span><span>Help Center</span><span>Tutorials</span><a href="contact.html">Support</a><a href="businesses.html">Services</a>
+            <a href="businesses.html">PR CONMIX</a><a href="projects/dyuloka.html">DYULOKA</a><a href="contact.html">Enquiries</a>
           </nav>
         </div>
         <div class="footer-column">
-          <h3><i></i>Collaborate</h3>
-          <nav aria-label="Collaborate">
-            <span>Partners</span><span>Partners Program</span><span>Affiliate Program</span><span>Community</span><span>HR Partner Program</span>
+          <h3><i></i>Contact</h3>
+          <nav aria-label="Contact">
+            <a href="projects/lakeview.html">Farmland &amp; Villa Project</a><a href="mailto:direction@prconmix.com">direction@prconmix.com</a>
           </nav>
         </div>
       </div>
     </div>
     
-      <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 13V3m-4 4 4-4 4 4" /></svg>
-    </a>
-  </footer>
+      
+   </footer>
+
+    <a
+    href="https://wa.me/91XXXXXXXXXX?text=Hello%20PR%20Ventures%2C%20I%20am%20interested%20in%20your%20projects."
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with PR Ventures on WhatsApp"
+  >
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path fill="currentColor" d="M16 .5C7.45.5.5 7.45.5 16c0 2.73.72 5.4 2.09 7.75L.5 31.5l7.97-2.05A15.42 15.42 0 0 0 16 31.5c8.55 0 15.5-6.95 15.5-15.5S24.55.5 16 .5Zm0 28.35c-2.35 0-4.65-.63-6.65-1.82l-.48-.28-4.74 1.22 1.23-4.62-.31-.49A12.8 12.8 0 1 1 16 28.85Zm7.03-9.59c-.38-.19-2.24-1.1-2.59-1.22-.35-.13-.6-.19-.85.19-.25.38-.98 1.22-1.2 1.47-.22.25-.44.28-.82.09-.38-.19-1.6-.59-3.05-1.88-1.13-1-1.89-2.24-2.11-2.62-.22-.38-.02-.59.17-.78.17-.17.38-.44.57-.66.19-.22.25-.38.38-.63.13-.25.06-.47-.03-.66-.1-.19-.85-2.05-1.16-2.81-.31-.74-.62-.64-.85-.65h-.73c-.25 0-.66.09-1.01.47-.35.38-1.33 1.3-1.33 3.16s1.36 3.67 1.55 3.92c.19.25 2.68 4.09 6.49 5.73.91.39 1.62.63 2.17.81.91.29 1.74.25 2.4.15.73-.11 2.24-.92 2.56-1.81.31-.89.31-1.65.22-1.81-.1-.16-.35-.25-.73-.44Z"/>
+    </svg>
+  </a>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 19V5M5 12l7-7 7 7"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+  </svg>
+</button>
 
   <script src="js/about.js"></script>
+  <script src="https://unpkg.com/lucide@1.85.0/dist/umd/lucide.min.js" integrity="sha384-Kh9++4udz4MtIkBms0wOR5+TTNeUgnyX9IGYS97DBMDkWmxB2AZrNmYowuxrBmKD" crossorigin="anonymous"></script>
+<script>
+  lucide.createIcons();
+</script>
 </body>
 </html>
