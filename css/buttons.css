@@ -2,8 +2,8 @@
   --button-height: 46px;
   --button-radius: 5px;
   --button-font: var(--font-body);
-  --button-font-size: 14px;
-  --button-font-weight: 600;
+  --button-font-size: var(--type-ui);
+  --button-font-weight: var(--weight-semibold);
   --button-transition-duration: 280ms;
   --button-transition-easing: cubic-bezier(0.22, 1, 0.36, 1);
   --button-primary-background: var(--lime);
@@ -12,6 +12,24 @@
   --button-border: rgba(32, 35, 31, 0.28);
   --button-focus-ring: rgba(245, 166, 35, 0.55);
   --button-hover-shadow: 0 7px 18px rgba(32, 35, 31, 0.14);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+  top: 12px;
+  left: 12px;
+  padding: 12px 16px;
+  border-radius: 4px;
+  background: var(--lime);
+  color: var(--ink);
+  transform: translateY(calc(-100% - 16px));
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
 .button-primary,
@@ -26,8 +44,9 @@
   border: 1px solid transparent;
   border-radius: var(--button-radius);
   font-family: var(--button-font);
-  font-size: var(--button-font-size);
+  font-size: var(--type-ui);
   font-weight: var(--button-font-weight);
+  letter-spacing: var(--tracking-ui);
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
@@ -116,7 +135,7 @@ a[role="button"]:focus-visible {
   min-height: var(--button-height);
   padding-inline: 20px;
   border-radius: var(--button-radius);
-  font-size: var(--button-font-size);
+  font-size: var(--type-ui);
 }
 
 .valuation-tabs button:hover:not(:disabled),
@@ -136,13 +155,13 @@ a[role="button"]:focus-visible {
 }
 
 .projects-page-button {
-  width: 30px;
-  height: 30px;
-  min-width: 30px;
-  min-height: 30px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
   padding: 0;
   border-radius: 50%;
-  font-size: 11px;
+  font-size: var(--type-ui);
   outline-offset: 3px;
 }
 

@@ -337,6 +337,11 @@ if (lakeviewGallery) {
     if (event.target === lightbox) lightbox.close();
   });
   lightbox.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      lightbox.close();
+      return;
+    }
     if (event.key === 'ArrowLeft') showPhoto(activePhotoIndex - 1);
     if (event.key === 'ArrowRight') showPhoto(activePhotoIndex + 1);
   });
