@@ -52,18 +52,27 @@
 
   <main id="main-content" tabindex="-1">
     <section class="hero" id="about">
-      <div class="hero-bg"></div>
+      <div class="hero-bg">
+        <video autoplay muted loop playsinline preload="auto"
+               poster="assets/images/pr-ventures-office.png">
+            <source src="assets/videos/pr-ventures-hero.mp4" type="video/mp4">
+        </video>
+      </div>
       <div class="hero-overlay"></div>
       <div class="hero-content">
         <p class="hero-eyebrow"><span></span>PR VENTURES · BUSINESS &amp; DEVELOPMENT</p>
-        <h1>Building Beyond<br>Boundaries</h1>
+        <h1><span>Building Beyond</span><span>Boundaries</span></h1>
         <div class="hero-bottom-row">
           <a class="property-video" href="businesses.html" aria-label="Explore PR CONMIX">
-            <img src="assets/images/pr-conmix-truck.png" alt="">
+            <img src="assets/images/pr-conmix-truck.jpg" alt="">
             <span class="video-play" aria-hidden="true"><i data-lucide="arrow-up-right"></i></span>
           </a>
           <p class="hero-description">A parent group bringing together ready-mix concrete,<br class="desktop-break"> real estate developments and future ventures.</p>
         </div>
+        <a class="hero-scroll" href="#ventures" aria-label="Scroll to PR CONMIX">
+          <span>Discover</span>
+          <i aria-hidden="true"></i>
+        </a>
       </div>
       <a class="hero-arrow" href="#ventures" aria-label="Explore PR Ventures"><i data-lucide="arrow-up-right"></i></a>
       <div class="hero-contact">
@@ -80,7 +89,7 @@
           <a class="value-cta button-primary" href="businesses.html">Explore Our Business <i data-lucide="arrow-up-right"></i></a>
         </div>
         <div class="value-content">
-          <img class="value-image" src="assets/images/pr-conmix-truck.png" alt="PR CONMIX branded concrete supply truck at a construction site" loading="lazy" decoding="async">
+          <img class="value-image" src="assets/images/pr-conmix-truck.jpg" alt="PR CONMIX branded concrete supply truck at a construction site" loading="lazy" decoding="async">
           <div class="value-list">
             <article>
               <i data-lucide="badge-check" aria-hidden="true"></i>
@@ -242,18 +251,35 @@
         <div class="valuation-head reveal">
           <h2>Ready-Mix Concrete,<br>From M10 to M30.</h2>
           <nav class="valuation-tabs" aria-label="PR CONMIX capabilities">
-            <button class="active button-secondary" type="button" data-image="assets/images/pr-conmix-truck.png" data-title="Quality Assurance" data-description="Concrete is produced using cement, aggregates, admixtures and other essential materials, with a focus on consistent quality.">Quality Assurance</button>
+            <button class="active button-secondary" type="button" data-image="assets/images/pr-conmix-truck.jpg" data-title="Quality Assurance" data-description="Concrete is produced using cement, aggregates, admixtures and other essential materials, with a focus on consistent quality.">Quality Assurance</button>
             <button class="button-secondary" type="button" data-image="assets/images/pr-ventures-pickup.png" data-title="Five RMC Grades" data-description="PR CONMIX supplies M10, M15, M20, M25 and M30 grades to meet varied construction requirements.">RMC Grades</button>
             <button class="button-secondary" type="button" data-image="assets/images/pr-ventures-site-branding.png" data-title="Customized Mixes" data-description="Customized concrete mixes are available based on client requirements and project specifications.">Custom Mixes</button>
           </nav>
         </div>
         <div class="valuation-feature reveal">
-          <img src="assets/images/pr-conmix-truck.png" alt="PR CONMIX branded concrete supply truck at a construction site" loading="lazy" decoding="async">
+          <img src="assets/images/pr-conmix-truck.jpg" alt="PR CONMIX branded concrete supply truck at a construction site" loading="lazy" decoding="async">
           <div class="valuation-panel">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l14 8v16l-14 9-14-9V13l14-8z"/><path d="M24 14v20M17 24h14"/><circle cx="24" cy="24" r="4"/></svg>
-            <h3>Quality Assurance</h3>
+            <svg class="spark-icon"
+                    viewBox="0 0 48 48"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="48"
+                    height="48"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+                  <path d="M24 5l14 8v16l-14 9-14-9V13l14-8z"/>
+                  <path d="M24 14v20M17 24h14"/>
+                  <circle cx="24" cy="24" r="4"/>
+              </svg>
+              <h3>Quality Assurance</h3>
             <p>Concrete produced with attention to client specifications and consistent quality.</p>
-            <a href="businesses.html">Explore PR CONMIX <i data-lucide="arrow-up-right"></i></a>
+            <a href="businesses.html" class="pr-conmix-link">
+    <span>Explore PR CONMIX</span>
+    <i data-lucide="arrow-up-right"></i>
+</a>
           </div>
         </div>
       </div>
@@ -332,7 +358,7 @@
         </div>
         <div class="article-grid">
           <article class="reveal">
-            <img src="assets/images/pr-conmix-truck.png" alt="PR CONMIX branded concrete supply truck at a construction site" loading="lazy" decoding="async">
+            <img src="assets/images/pr-conmix-truck.jpg" alt="PR CONMIX branded concrete supply truck at a construction site" loading="lazy" decoding="async">
             <div class="article-meta"><strong><i></i>RMC GRADES</strong><span>M10–M30</span></div>
             <h3>Ready-Mix Concrete for Varied Requirements</h3>
             <p>PR CONMIX supplies M10, M15, M20, M25 and M30 grades for construction projects.</p>
@@ -366,7 +392,7 @@
           <div class="booking-card">
             <h3>PROJECT ENQUIRIES</h3>
             <p>Share your concrete grade, project requirements and delivery location with our team.</p>
-            <div class="booking-agent"><img src="assets/images/pr-conmix-truck.png" alt="PR CONMIX branded truck" loading="lazy" decoding="async"><div><strong>PR CONMIX PVT. LTD.</strong><span>Ready-Mix Concrete</span></div></div>
+            <div class="booking-agent"><img src="assets/images/pr-conmix-truck.jpg" alt="PR CONMIX branded truck" loading="lazy" decoding="async"><div><strong>PR CONMIX PVT. LTD.</strong><span>Ready-Mix Concrete</span></div></div>
           </div>
         </div>
         <form class="contact-form" novalidate>
@@ -406,7 +432,9 @@
           <div class="footer-column">
             <h3><i></i>Quick Links</h3>
             <nav aria-label="Quick links">
-              <a href="index.html#top">Home</a><a href="about-us.html">About PR Ventures</a><a href="businesses.html">Our Businesses</a>
+              <a href="index.html#top">Home</a>
+              <a href="about-us.html">About Us</a>
+              <a href="businesses.html">Our Businesses</a>
             </nav>
           </div>
           <div class="footer-column">

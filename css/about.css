@@ -662,7 +662,7 @@ body.about-page {
   object-fit: cover;
   object-position: center 58%;
   border-radius: 10px;
-  mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+
 }
 .about-process-list {
   display: flex;
@@ -1267,12 +1267,7 @@ body.about-page {
   width: min(var(--container-content), calc(100% - var(--container-gutter-total)));
   margin: 0 auto;
 }
-.projects-filters {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) 118px;
-  gap: 10px;
-  margin: 0 0 22px;
-}
+
 .projects-filter {
   position: relative;
   display: block;
@@ -1461,7 +1456,7 @@ body.about-page {
   justify-content: center;
   padding: 0;
   border: 1px solid #dedfdd;
-  border-radius: 50%;
+  border-radius: 5px;
   background: #fff;
   color: #7a7d79;
   font-size: var(--type-ui);
@@ -1483,8 +1478,20 @@ body.about-page {
   outline-offset: 2px;
 }
 .projects-page-button:disabled {
-  color: #c6c8c5;
-  cursor: default;
+      color: #c6c8c5;
+    cursor: default;
+    border-color: #c6c8c5;
+    /* background: #c6c8c5; */
+    color: #263020;
+    font-size: 24px;
+        width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0;
+    border-radius: 5px;
+   
+    outline-offset: 3px;
 }
 .projects-page-next {
   font-size: var(--type-ui);
@@ -2085,7 +2092,7 @@ body.about-page {
   margin-top: 22px;
   overflow: hidden;
   border-radius: 9px;
-  background: url("../assets/images/pr-conmix-truck.png") center 48% / cover
+  background: url("../assets/images/pr-conmix-truck.jpg") center 48% / cover
     no-repeat;
   color: #fff;
 }
@@ -2443,23 +2450,7 @@ body.about-page {
 .about-hero {
   isolation: isolate;
 }
-.about-hero::after {
-  position: absolute;
-  top: 10%;
-  right: 7%;
-  width: min(28vw, 350px);
-  aspect-ratio: 1;
-  border: 1px solid rgba(255, 255, 255, 0.17);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 22px rgba(255, 255, 255, 0.035),
-    0 0 0 23px rgba(255, 255, 255, 0.1),
-    0 0 0 54px rgba(255, 255, 255, 0.025),
-    0 0 0 55px rgba(255, 255, 255, 0.07);
-  content: "";
-  pointer-events: none;
-  z-index: 1;
-}
+
 
 .about-intro {
   isolation: isolate;
@@ -2998,5 +2989,191 @@ body.about-page {
   justify-content: center;
   gap: 12px;
   margin-top: var(--space-3);
+}
+
+/* Consistent cinematic presentation for all inner pages */
+.about-hero {
+  height: 440px;
+  background-position: center 54%;
+  isolation: isolate;
+}
+
+.about-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../assets/images/property-wide.jpg") center 58% / cover no-repeat;
+  animation: innerHeroZoom 12s cubic-bezier(.2,.7,.2,1) both;
+  transform-origin: center;
+}
+
+.about-hero-overlay {
+  background:
+    linear-gradient(180deg, rgba(10,17,22,.58), rgba(10,17,22,.38) 55%, rgba(10,17,22,.72)),
+    linear-gradient(90deg, rgba(10,17,22,.38), transparent 70%);
+  z-index: 1;
+}
+
+.about-hero-content {
+  z-index: 2;
+}
+
+.about-hero h1 {
+  text-shadow: 0 8px 32px rgba(0,0,0,.22);
+}
+
+.about-intro,
+.projects-listing,
+.contact-information,
+.contact-message {
+  background-image: linear-gradient(135deg, rgba(249,167,24,.025), transparent 36%);
+}
+
+.about-sketch,
+.about-process-visual,
+.business-insights-profile,
+.project-card,
+.contact-information-images,
+.contact-map {
+  overflow: hidden;
+}
+
+.about-sketch img,
+.about-process-visual img,
+.business-insights-profile > img,
+.project-card > img,
+.contact-information-images img {
+  transition: transform 1s cubic-bezier(.22,1,.36,1), filter .6s ease;
+}
+
+
+.project-card > img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.projects-listing {
+  padding-block: clamp(56px, 7vw, 96px);
+}
+
+.projects-filters {
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.projects-filter select {
+  min-height: 52px;
+  background: rgba(255,255,255,.92);
+}
+
+.business-services-preview,
+.project-card {
+  box-shadow: 0 24px 70px rgba(22,25,22,.12);
+}
+
+.contact-information-grid {
+  align-items: stretch;
+}
+
+.contact-information-item {
+ 
+  background: rgba(255,255,255,.72);
+  backdrop-filter: blur(10px);
+}
+
+.contact-message {
+  background-image:
+    linear-gradient(135deg, rgba(38,40,39,.97), rgba(38,40,39,.91)),
+    url("../assets/images/pr-ventures-office.png");
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+
+.contact-message-inner > h2,
+.contact-message-description,
+.contact-message-field label {
+  color: #fff;
+}
+
+.contact-message-field input,
+.contact-message-field textarea {
+  border-color: rgba(255,255,255,.24);
+  color: #fff;
+  background: rgba(255,255,255,.07);
+}
+
+.contact-message-field input::placeholder,
+.contact-message-field textarea::placeholder {
+  color: rgba(255,255,255,.62);
+}
+
+@media (hover: hover) {
+  .about-sketch:hover img,
+  .about-process-visual:hover img,
+  .business-insights-profile:hover > img,
+  .project-card:hover > img,
+  .contact-information-images:hover img {
+    transform: scale(1.035);
+  }
+}
+
+@keyframes innerHeroZoom {
+  from { transform: scale(1.055); }
+  to { transform: scale(1); }
+}
+
+@media (max-width: 900px) {
+  .about-hero {
+    height: 390px;
+  }
+
+  .project-card {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 680px) {
+  .about-hero {
+    height: 350px;
+  }
+
+  .about-hero::before {
+    background-position: 62% center;
+  }
+
+  .about-breadcrumb {
+    bottom: 28px;
+  }
+
+  .projects-filter,
+  .projects-search {
+    width: 100%;
+  }
+
+  .projects-filter select,
+  .projects-search {
+    min-height: 56px;
+  }
+
+  .project-card {
+    min-height: 320px;
+  }
+
+  .contact-information-item {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hero::before,
+  .about-sketch img,
+  .about-process-visual img,
+  .business-insights-profile > img,
+  .project-card > img,
+  .contact-information-images img {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
 }
  

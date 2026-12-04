@@ -55,7 +55,7 @@ const testimonials = [
     quote: 'A Concrete That Withstands Time. Quality-focused ready-mix concrete, supplied to client requirements with reliability and timely service.',
     name: 'PR CONMIX PVT. LTD.',
     role: 'A PR Ventures business',
-    image: 'assets/images/pr-conmix-truck.png'
+    image: 'assets/images/pr-conmix-truck.jpg'
   },
   {
     quote: 'Customized concrete mixes are provided based on client requirements and project specifications.',
@@ -140,38 +140,40 @@ const countObserver = new IntersectionObserver(entries => {
 document.querySelectorAll('.count').forEach(el => countObserver.observe(el));
 
 const form = document.querySelector('.contact-form');
-const status = form.querySelector('.form-status');
-form.querySelectorAll('[required]').forEach(field => {
-  field.addEventListener('input', () => {
-    if (field.checkValidity()) {
-      field.classList.remove('invalid');
-      field.removeAttribute('aria-invalid');
-    }
+if (form) {
+  const status = form.querySelector('.form-status');
+  form.querySelectorAll('[required]').forEach(field => {
+    field.addEventListener('input', () => {
+      if (field.checkValidity()) {
+        field.classList.remove('invalid');
+        field.removeAttribute('aria-invalid');
+      }
+    });
   });
-});
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  const required = [...form.querySelectorAll('[required]')];
-  let valid = true;
-  let firstInvalid;
-  required.forEach(field => {
-    const isValid = field.checkValidity();
-    field.classList.toggle('invalid', !isValid);
-    if (!isValid) {
-      valid = false;
-      field.setAttribute('aria-invalid', 'true');
-      firstInvalid ??= field;
-    } else {
-      field.removeAttribute('aria-invalid');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const required = [...form.querySelectorAll('[required]')];
+    let valid = true;
+    let firstInvalid;
+    required.forEach(field => {
+      const isValid = field.checkValidity();
+      field.classList.toggle('invalid', !isValid);
+      if (!isValid) {
+        valid = false;
+        field.setAttribute('aria-invalid', 'true');
+        firstInvalid ??= field;
+      } else {
+        field.removeAttribute('aria-invalid');
+      }
+    });
+    if (!valid) {
+      status.textContent = 'Please complete the required fields.';
+      firstInvalid.focus();
+      return;
     }
+    status.textContent = 'Your inquiry could not be sent because no submission service is configured. Please contact PR CONMIX by phone or email.';
   });
-  if (!valid) {
-    status.textContent = 'Please complete the required fields.';
-    firstInvalid.focus();
-    return;
-  }
-  status.textContent = 'Your inquiry could not be sent because no submission service is configured. Please contact PR CONMIX by phone or email.';
-});
+}
 
 const teamGrid = document.querySelector('.team-grid');
 if (teamGrid) {
