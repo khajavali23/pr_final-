@@ -5306,3 +5306,10 @@ a {
         height: 50px;
     }
 }
+
+/* Hide PR CONMIX truck image on mobile */
+@media (max-width: 767px) {
+  .mobile-hide-truck {
+    display: none !important;
+  }
+}
