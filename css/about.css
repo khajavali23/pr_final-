@@ -709,8 +709,7 @@ body.about-page {
   height: 570px;
   overflow: hidden;
   color: #fff;
-  background: url("../assets/images/pr-ventures-site-branding.png") center 52% / cover
-    no-repeat;
+  background: #1d1b18;
 }
 .about-dedicated-overlay {
   position: absolute;
@@ -1583,67 +1582,15 @@ body.about-page {
   font-weight: 400;
   letter-spacing: var(--tracking-heading);
 }
-.contact-information-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-3);
-  margin-top: var(--space-4);
-}
-.contact-information-item {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-.contact-information-icon {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 10px;
-  border-radius: 50%;
-  background: #f5a623;
-  color: #32372e;
-}
-.contact-information-icon svg {
-  width: 25px;
-  height: 25px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.25;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.contact-information-item h3 {
-  margin: 0 0 6px;
-  font-size: var(--type-subheading);
-  line-height: var(--line-subheading);
-  font-weight: 500;
-}
-.contact-information-item p,
-.contact-information-item a {
-  margin: 0;
-  color: #747873;
-  font-size: var(--type-body);
-  line-height: var(--line-body);
-  text-decoration: none;
-}
-.contact-information-item a:hover {
-  color: #262a24;
-}
-.contact-information-images {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
-  margin-top: var(--space-3);
-}
-.contact-information-images img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1.43;
-  object-fit: cover;
-  border-radius: 8px;
-}
+
+
+
+
+
+
+
+
+
 .contact-map {
   width: 100%;
   height: 248px;
@@ -1765,9 +1712,6 @@ body.about-page {
   cursor: pointer;
   transition: background 0.2s ease;
 }
-.contact-message-submit:hover {
-  background: #a9f653;
-}
 .contact-message-submit:focus-visible {
   outline: 2px solid #252a22;
   outline-offset: 2px;
@@ -1800,10 +1744,7 @@ body.about-page {
 }
 
 @media (max-width: 900px) {
-  .contact-information-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 20px;
-  }
+  
   .contact-map {
     height: 220px;
   }
@@ -1817,47 +1758,14 @@ body.about-page {
     font-size: var(--type-section);
     letter-spacing: var(--tracking-heading);
   }
-  .contact-information-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-    margin-top: 22px;
-  }
-  .contact-information-item {
-    display: grid;
-    grid-template-columns: 40px minmax(0, 1fr);
-    column-gap: 12px;
-    row-gap: 3px;
-    align-items: start;
-    padding: 14px;
-    border: 1px solid #eceeeb;
-    border-radius: 10px;
-  }
-  .contact-information-item > :not(.contact-information-icon) {
-    grid-column: 2;
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-  .contact-information-icon {
-    grid-column: 1;
-    grid-row: 1;
-    margin: 0;
-  }
-  .contact-information-item h3 {
-    margin: 0 0 2px;
-    font-size: var(--type-subheading);
-  }
-  .contact-information-item p,
-  .contact-information-item a {
-    font-size: var(--type-body);
-  }
-  .contact-information-images {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    margin-top: 21px;
-  }
-  .contact-information-images img {
-    aspect-ratio: 1.43;
-  }
+  
+  
+  
+  
+  
+  
+  
+  
   .contact-map {
     height: 200px;
   }
@@ -2883,7 +2791,6 @@ body.about-page {
     overflow-wrap: anywhere;
   }
 
-  .contact-information-item,
   .contact-message-field,
   .contact-message-fields,
   .lakeview-overview,
@@ -2891,8 +2798,6 @@ body.about-page {
     min-width: 0;
   }
 
-  .contact-information-item a,
-  .contact-information-item p,
   .lakeview-description p,
   .lakeview-feature-rows dd {
     overflow-wrap: anywhere;
@@ -3034,7 +2939,6 @@ body.about-page {
 .about-process-visual,
 .business-insights-profile,
 .project-card,
-.contact-information-images,
 .contact-map {
   overflow: hidden;
 }
@@ -3042,8 +2946,7 @@ body.about-page {
 .about-sketch img,
 .about-process-visual img,
 .business-insights-profile > img,
-.project-card > img,
-.contact-information-images img {
+.project-card > img {
   transition: transform 1s cubic-bezier(.22,1,.36,1), filter .6s ease;
 }
 
@@ -3071,15 +2974,9 @@ body.about-page {
   box-shadow: 0 24px 70px rgba(22,25,22,.12);
 }
 
-.contact-information-grid {
-  align-items: stretch;
-}
 
-.contact-information-item {
- 
-  background: rgba(255,255,255,.72);
-  backdrop-filter: blur(10px);
-}
+
+
 
 .contact-message {
   background-image:
@@ -3112,8 +3009,7 @@ body.about-page {
   .about-sketch:hover img,
   .about-process-visual:hover img,
   .business-insights-profile:hover > img,
-  .project-card:hover > img,
-  .contact-information-images:hover img {
+  .project-card:hover > img {
     transform: scale(1.035);
   }
 }
@@ -3160,9 +3056,7 @@ body.about-page {
     min-height: 250px;
   }
 
-  .contact-information-item {
-    min-height: 0;
-  }
+  
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3170,10 +3064,659 @@ body.about-page {
   .about-sketch img,
   .about-process-visual img,
   .business-insights-profile > img,
-  .project-card > img,
-  .contact-information-images img {
+  .project-card > img {
     animation: none !important;
     transition-duration: .01ms !important;
   }
 }
  
+
+/* Farmland & Villa: master plan, plot schedule, plain enquiry card */
+.lakeview-plan-image {
+  background: #fff;
+  object-fit: contain;
+  border: 1px solid #dedfdd;
+}
+.lakeview-agent-card-plain {
+  background: #1f2a22;
+}
+.lakeview-site-soon {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  color: #fff;
+  font-size: var(--type-small);
+}
+.lakeview-plot-table-wrap {
+  margin-top: 18px;
+  overflow-x: auto;
+}
+.lakeview-plot-table {
+  width: 100%;
+  max-width: 640px;
+  border-collapse: collapse;
+  font-size: var(--type-small);
+}
+.lakeview-plot-table th,
+.lakeview-plot-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #dedfdd;
+  text-align: left;
+  color: #292b29;
+}
+.lakeview-plot-table th {
+  color: #6b706b;
+  font-weight: 600;
+}
+.lakeview-plot-table td:nth-child(n + 2),
+.lakeview-plot-table th:nth-child(n + 2) {
+  text-align: right;
+}
+.lakeview-plot-table .is-shared td {
+  color: #6b706b;
+}
+/* Per-page hero backgrounds: only the image changes; size, position, zoom and overlay come from .about-hero::before */
+.about-hero.page-hero-about::before {
+  background-image: url("../assets/images/hero/about-corporate-reception.jpg");
+}
+.about-hero.page-hero-businesses::before {
+  background-image: url("../assets/images/hero/businesses-pr-conmix-mixer-truck.jpg");
+}
+.about-hero.page-hero-projects::before {
+  background-image: url("../assets/images/hero/projects-lakeside-plots-concept.jpg");
+}
+.about-hero.page-hero-dyuloka::before {
+  background-image: url("../assets/images/hero/dyuloka-entrance-rendering.jpg");
+}
+.about-hero.farmland-hero::before {
+  background-image: url("../assets/images/hero/farmland-forest-plots-concept.jpg");
+}
+.about-hero.page-hero-contact::before {
+  background-image: url("../assets/images/hero/contact-interior.jpg");
+}
+.hero-image-note {
+  position: absolute;
+  right: 20px;
+  bottom: 10px;
+  z-index: 2;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+@media (max-width: 680px) {
+  .hero-image-note {
+    right: 12px;
+    bottom: 6px;
+    font-size: 10px;
+  }
+}
+
+/* Tablet: min-height plus aspect-ratio forced cards wider than their grid
+   column (468px card in a ~385px column), so let min-height alone set size */
+@media (min-width: 681px) and (max-width: 900px) {
+  .project-card {
+    aspect-ratio: auto;
+  }
+}
+
+/* ==========================================================================
+   Contact page: contact information section (redesign)
+   Editorial header, dark contact directory beside a layered image pair,
+   then the two offices as separate numbered cards. Uses the brand amber,
+   the ink of the logotype, Playfair for display and DM Sans for text.
+   Keeps the section's existing padding and 930px content container.
+   ========================================================================== */
+.contact-information {
+  --ci-ink: #1c201d;
+  --ci-ink-2: #262b27;
+  --ci-amber: #f5a623;
+  --ci-text: #5f645e;
+  --ci-line: rgba(28, 32, 29, 0.12);
+  --ci-line-dark: rgba(255, 255, 255, 0.12);
+  --ci-surface: #f6f5f1;
+  --ci-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Header */
+.ci-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--space-4);
+}
+.ci-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  color: #6f736e;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.ci-eyebrow span {
+    width: 5px;
+    height: 5px;
+    background: var(--ci-amber);
+    border-radius: 50%;
+}
+.ci-heading h2 {
+  margin: 0;
+  color: var(--ci-ink);
+  font-size: clamp(2rem, calc(1.2rem + 2.2vw), 3rem);
+  line-height: 1.08;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.ci-heading h2 em {
+  color: var(--ci-amber);
+  font-style: italic;
+}
+.ci-intro {
+  margin: 0;
+  padding-left: 20px;
+  border-left: 1px solid var(--ci-line);
+  color: var(--ci-text);
+  font-size: var(--type-body);
+  line-height: 1.65;
+}
+
+/* Main row */
+.ci-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 14px;
+  margin-top: var(--space-5);
+}
+
+/* Directory panel */
+.ci-directory-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 32px;
+  border-radius: 4px;
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(245, 166, 35, 0.09), transparent 55%),
+    var(--ci-ink);
+  color: #fff;
+  overflow: hidden;
+}
+/* letterhead-style tri-colour corner */
+.ci-directory-list::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(225deg, #e2512f 0 22%, #ec7a2c 22% 44%, var(--ci-amber) 44% 66%, transparent 66%);
+  opacity: 0.9;
+}
+.ci-block {
+  padding: 22px 0;
+  border-top: 1px solid var(--ci-line-dark);
+}
+.ci-block:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.ci-block:last-child {
+  padding-bottom: 0;
+}
+.ci-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  color: rgba(255, 255, 255, 0.62);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.ci-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(245, 166, 35, 0.45);
+  border-radius: 3px;
+  color: var(--ci-amber);
+}
+.ci-icon svg.lucide {
+  width: 16px;
+  height: 16px;
+}
+
+/* Phone rows */
+.ci-phones {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ci-phone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  color: #fff;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.ci-phone-number {
+  font-size: clamp(1.15rem, calc(0.95rem + 0.6vw), 1.375rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.4s var(--ci-ease);
+}
+.ci-phone svg.lucide,
+.ci-email svg.lucide,
+.ci-map-link svg.lucide {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.4s var(--ci-ease), color 0.4s var(--ci-ease), opacity 0.4s var(--ci-ease);
+}
+.ci-phone svg.lucide {
+  margin-left: auto;
+  color: rgba(255, 255, 255, 0.35);
+}
+.ci-phone-dyuloka {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--ci-line-dark);
+}
+.ci-phone-dyuloka .ci-phone {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.ci-tag {
+  flex: 0 0 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ci-amber);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.ci-tag::before {
+  content: "";
+  width: 14px;
+  height: 1px;
+  background: currentColor;
+}
+.ci-phone-dyuloka .ci-phone-number {
+  flex: 1 1 auto;
+}
+
+/* Email */
+.ci-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  color: #fff;
+  font-size: clamp(1.05rem, calc(0.9rem + 0.45vw), 1.25rem);
+  font-weight: 500;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.ci-email span {
+  padding-bottom: 4px;
+  overflow-wrap: anywhere;
+  background: linear-gradient(var(--ci-amber), var(--ci-amber)) left bottom / 100% 1px no-repeat;
+}
+.ci-email svg.lucide {
+  color: var(--ci-amber);
+}
+
+/* Service area */
+.ci-block-area p {
+  margin: 0;
+  max-width: 34ch;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: var(--type-body);
+  line-height: 1.6;
+}
+
+/* Image composition: office fills the frame, truck sits as an inset print */
+.ci-media {
+  position: relative;
+  min-height: 100%;
+  margin: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #d9d7d0;
+}
+.ci-media img {
+  display: block;
+  object-fit: cover;
+}
+.ci-media-office {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-position: 55% center;
+  transition: transform 1.2s var(--ci-ease);
+}
+.ci-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(28, 32, 29, 0.35) 100%);
+  pointer-events: none;
+}
+.ci-media-truck {
+  position: absolute;
+  z-index: 1;
+  left: 18px;
+  bottom: 18px;
+  width: 48%;
+  aspect-ratio: 4 / 3;
+  border: 5px solid #fff;
+  border-radius: 3px;
+  box-shadow: 0 18px 36px -16px rgba(0, 0, 0, 0.55);
+  object-position: 30% 55%;
+  transition: transform 0.8s var(--ci-ease);
+}
+
+/* Offices */
+.ci-offices-grid {
+  display: grid;
+  
+  gap: 14px;
+  margin-top: 14px;
+}
+.ci-offices-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.ci-office {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 28px 24px;
+  border: 1px solid var(--ci-line);
+  border-radius: 4px;
+  background: var(--ci-surface);
+  overflow: hidden;
+  transition: border-color 0.4s var(--ci-ease), box-shadow 0.4s var(--ci-ease), transform 0.4s var(--ci-ease);
+}
+.ci-office::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--ci-amber);
+  transform: scaleX(0.12);
+  transform-origin: left center;
+  transition: transform 0.6s var(--ci-ease);
+}
+.ci-office-index {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  color: #7a7e78;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.ci-office-index span {
+  color: var(--ci-amber);
+  font-family: var(--font-heading);
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.ci-office h4 {
+  margin: 0 0 8px;
+  color: var(--ci-ink);
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  line-height: 1.2;
+  font-weight: 400;
+}
+.ci-office address {
+  margin: 0 0 18px;
+  color: var(--ci-text);
+  font-size: var(--type-body);
+  font-style: normal;
+  line-height: 1.6;
+}
+.ci-map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-bottom: 3px;
+  color: var(--ci-ink);
+  font-size: var(--type-small);
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+  -webkit-tap-highlight-color: transparent;
+}
+.ci-map-link svg.lucide {
+  color: var(--ci-amber);
+}
+
+/* Hover (pointer devices) */
+@media (hover: hover) and (pointer: fine) {
+  .ci-phone:hover .ci-phone-number { color: var(--ci-amber); }
+  .ci-phone:hover svg.lucide { color: var(--ci-amber); transform: translate(2px, -2px); }
+  .ci-email:hover span { animation: ciUnderline 0.5s var(--ci-ease); }
+  .ci-email:hover svg.lucide { transform: translate(2px, -2px); }
+  .ci-media:hover .ci-media-office { transform: scale(1.035); }
+  .ci-media:hover .ci-media-truck { transform: translateY(-4px); }
+  .ci-office:hover {
+    border-color: rgba(245, 166, 35, 0.5);
+    box-shadow: 0 18px 36px -24px rgba(28, 32, 29, 0.45);
+    transform: translateY(-2px);
+  }
+  .ci-office:hover::before { transform: scaleX(1); }
+  .ci-map-link:hover { animation: ciUnderline 0.5s var(--ci-ease); }
+  .ci-map-link:hover svg.lucide { transform: translate(2px, -2px); }
+}
+/* Touch feedback */
+.ci-phone:active .ci-phone-number,
+.ci-email:active span { color: var(--ci-amber); }
+
+/* Keyboard focus */
+.ci-phone:focus-visible,
+.ci-email:focus-visible,
+.ci-map-link:focus-visible {
+  outline: 2px solid var(--ci-amber);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+@keyframes ciUnderline {
+  from { background-size: 0 1px; }
+  to { background-size: 100% 1px; }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .ci-header {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .ci-intro { max-width: 52ch; }
+  .ci-main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    margin-top: var(--space-4);
+  }
+  .ci-directory-list { padding: 26px 24px; }
+  .ci-office { padding: 22px 22px 20px; }
+}
+
+/* Mobile: directory first, offices stacked, image pair as a short strip */
+@media (max-width: 680px) {
+  .ci-header { gap: 12px; }
+  .ci-heading h2 { font-size: clamp(1.75rem, 8vw, 2.1rem); }
+  .ci-intro { padding-left: 14px; }
+  .ci-main {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .ci-directory-list { padding: 22px 20px; }
+  .ci-directory-list::before { width: 34px; height: 34px; }
+  .ci-block { padding: 18px 0; }
+  .ci-media {
+    order: 3;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+  .ci-media-truck {
+    left: 12px;
+    bottom: 12px;
+    width: 44%;
+    border-width: 4px;
+  }
+  .ci-offices-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .ci-office { padding: 20px 20px 18px; }
+  .ci-office h4 { font-size: 1.25rem; }
+  .ci-office address { margin-bottom: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ci-media-office,
+  .ci-media-truck,
+  .ci-office,
+  .ci-office::before,
+  .ci-phone svg.lucide,
+  .ci-email svg.lucide,
+  .ci-map-link svg.lucide {
+    transition: none !important;
+  }
+  .ci-email:hover span,
+  .ci-map-link:hover { animation: none !important; }
+  .ci-media:hover .ci-media-office,
+  .ci-media:hover .ci-media-truck,
+  .ci-office:hover { transform: none !important; }
+}
+
+/* Contact section: vertical rhythm tuned to match the previous section height */
+.ci-main { margin-top: var(--space-4); }
+.ci-eyebrow { margin-bottom: 10px; }
+.ci-directory-list { padding: 26px 30px; }
+.ci-block { padding: 16px 0; }
+.ci-label { margin-bottom: 8px; }
+.ci-icon { width: 30px; height: 30px; }
+.ci-phone { padding: 5px 0; }
+.ci-phone-dyuloka { margin-top: 6px; padding-top: 8px; }
+.ci-phone-dyuloka .ci-phone { row-gap: 2px; }
+.ci-office { padding: 20px 24px 18px; }
+.ci-office-index { margin-bottom: 8px; }
+.ci-office h4 { margin-bottom: 4px; }
+.ci-office address { margin-bottom: 12px; line-height: 1.55; }
+.ci-offices-grid, .ci-main { gap: 12px; }
+.ci-offices-grid { margin-top: 50px; }
+
+@media (max-width: 900px) {
+  .ci-header { gap: 10px; }
+  .ci-directory-list { padding: 22px 22px; }
+}
+@media (max-width: 680px) {
+  .ci-header { gap: 10px; }
+  .ci-eyebrow { margin-bottom: 8px; }
+  .ci-intro { font-size: var(--type-small); line-height: 1.6; }
+  .ci-main { margin-top: 20px; gap: 10px; }
+  .ci-directory-list { padding: 18px 18px; }
+  .ci-block { padding: 14px 0; }
+  .ci-media { aspect-ratio: 2 / 1; }
+  .ci-media-truck { width: 38%; }
+  .ci-offices-grid { gap: 10px; margin-top: 10px; }
+  .ci-office { padding: 16px 18px 14px; }
+  .ci-office-index { margin-bottom: 6px; }
+  .ci-office h4 { font-size: 1.15rem; }
+  .ci-office address { margin-bottom: 10px; font-size: var(--type-small); }
+}
+@media (max-width: 680px) {
+  /* Mobile: the two images sit side by side instead of layered */
+  .ci-media {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 8px;
+    aspect-ratio: auto;
+    border-radius: 0;
+    background: none;
+    overflow: visible;
+  }
+  .ci-media::after { display: none; }
+  .ci-media-office,
+  .ci-media-truck {
+    position: static;
+    width: 100%;
+    height: 132px;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 4px;
+    box-shadow: none;
+  }
+  .ci-media-office { object-position: 50% 40%; }
+  .ci-phone { padding: 4px 0; }
+  .ci-block { padding: 12px 0; }
+}
+
+/* Desktop / tablet composition: the square truck photo fills the tall frame;
+   the wide reception photo becomes the inset, so its full logo stays visible */
+@media (min-width: 681px) {
+  .ci-media-truck {
+    z-index: 0;
+    inset: 0;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    object-position: 68% center;
+    transition: transform 1.2s var(--ci-ease);
+  }
+  .ci-media-office {
+    z-index: 2;
+    inset: auto auto 18px 18px;
+    width: 54%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border: 5px solid #fff;
+    border-radius: 3px;
+    box-shadow: 0 18px 36px -16px rgba(0, 0, 0, 0.55);
+    object-position: 50% 40%;
+    transition: transform 0.8s var(--ci-ease);
+  }
+  .ci-media::after { z-index: 1; }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 681px) {
+  .ci-media:hover .ci-media-truck { transform: scale(1.035); }
+  .ci-media:hover .ci-media-office { transform: translateY(-4px); }
+}
+@media (max-width: 680px) {
+  .ci-media-office, .ci-media-truck { height: 112px; }
+}

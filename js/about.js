@@ -176,10 +176,11 @@ if (projectsListing) {
       nextButton.className = 'projects-page-button projects-page-next button-secondary';
       nextButton.type = 'button';
       nextButton.dataset.action = 'next';
-      nextButton.textContent = '›';
+      nextButton.innerHTML = '<i data-lucide="chevron-right" aria-hidden="true"></i>';
       nextButton.setAttribute('aria-label', 'Next page');
       nextButton.disabled = currentPage === pageCount;
       pagination.append(nextButton);
+      if (window.lucide) window.lucide.createIcons();
     }
   };
 
@@ -242,8 +243,12 @@ if (contactMessageForm) {
 
     const endpoint = contactMessageForm.dataset.endpoint.trim();
     if (!endpoint) {
-      formStatus.textContent = 'Your message was not sent because no submission service is configured. Please contact us by phone or email.';
-      formStatus.classList.add('is-error');
+      const data = new FormData(contactMessageForm);
+      const subject = data.get('subject') || 'Website enquiry';
+      const body = `Name: ${data.get('name')}\nEmail: ${data.get('email')}\nPhone: ${data.get('phone')}\n\n${data.get('message')}`;
+      window.location.href = `mailto:direction@prconmix.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      formStatus.textContent = 'Your email app has opened with your enquiry. Press send to deliver it, or call +91 98445 57731.';
+      formStatus.classList.add('is-success');
       return;
     }
 

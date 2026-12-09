@@ -259,7 +259,7 @@ a {
   opacity: 10.92;
   font-size: var(--type-ui);
 }
-.main-nav > a.active,
+.main-nav > a[aria-current],
 .main-nav > a:hover {
   opacity: 1;
   color: #fff;
@@ -4939,15 +4939,7 @@ a {
     transform: scale(1.035);
   }
 
-  .button-primary:hover,
-  .button-secondary:hover,
-  .nav-cta:hover,
-  .developments-cta:hover,
-  .innovate-cta:hover,
-  .about-process-cta:hover,
-  .business-services-cta:hover {
-    transform: translateY(-3px);
-  }
+  /* CTA hover lift now lives in css/buttons.css */
 }
 
 @keyframes heroCinematicZoom {
@@ -5308,8 +5300,455 @@ a {
 }
 
 /* Hide PR CONMIX truck image on mobile */
-@media (max-width: 767px) {
-  .mobile-hide-truck {
-    display: none !important;
+
+/* Master plan images: show the whole drawing instead of cropping it */
+.project-feature.is-open .project-media img.project-plan-image,
+.project-media img.project-plan-image,
+.project-card > img.project-plan-image {
+  object-fit: contain;
+  background: #fff;
+}
+
+/* ==========================================================================
+   Home hero refinement
+   Visual language from the brand PDFs: hairline rules and tracked labels
+   (logo presentation), tri-colour accent (presentation cover, letterhead
+   corner), number-plus-label pairs (DYULOKA brochure). Same content, same
+   structure; only the hero is affected.
+   ========================================================================== */
+.hero {
+  --hero-edge: max(32px, calc((100% - 1272px) / 2));
+  --hero-rule: rgba(255, 255, 255, 0.2);
+  --hero-muted: rgba(255, 255, 255, 0.66);
+  --hero-amber: #f5a623;
+  --hero-red: #e2512f;
+  --hero-bar: 122px;
+}
+
+/* Overlay: dark where the type sits (left, bottom), open where the footage reads */
+.hero .hero-overlay {
+  background:
+    linear-gradient(90deg, rgba(9, 11, 10, 0.86) 0%, rgba(9, 11, 10, 0.6) 34%, rgba(9, 11, 10, 0.2) 66%, rgba(9, 11, 10, 0.34) 100%),
+    linear-gradient(180deg, rgba(9, 11, 10, 0.5) 0%, rgba(9, 11, 10, 0) 24%, rgba(9, 11, 10, 0) 58%, rgba(9, 11, 10, 0.82) 100%);
+}
+
+/* Hairline above the information row */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: var(--hero-edge);
+  right: var(--hero-edge);
+  bottom: var(--hero-bar);
+  height: 1px;
+  background: var(--hero-rule);
+  transform-origin: left center;
+  animation: heroRuleDraw 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.7s both;
+}
+
+.hero .hero-content {
+  left: var(--hero-edge);
+  top: clamp(136px, 23vh, 228px);
+  max-width: 780px;
+}
+
+/* Eyebrow: three-square brand mark + tracked label + hairline */
+.hero .hero-eyebrow {
+  gap: 16px;
+  margin: 0 0 28px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+}
+.hero .hero-eyebrow span {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 6px;
+  border-radius: 0;
+  background:
+    linear-gradient(90deg,
+      var(--hero-amber) 0 6px, transparent 6px 12px,
+      var(--hero-red) 12px 18px, transparent 18px 24px,
+      rgba(255, 255, 255, 0.55) 24px 30px);
+}
+.hero .hero-eyebrow::after {
+  content: "";
+  width: 56px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Heading: larger, tighter, with a rule drawn after the second line */
+.hero h1 {
+  font-size: clamp(2.75rem, calc(1.3rem + 4.6vw), 5.9rem);
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+}
+.hero h1 span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 0.38em;
+}
+.hero h1 span:last-child::after {
+  content: "";
+  flex: 0 1 150px;
+  height: 1px;
+  margin-top: 0.18em;
+  background: rgba(255, 255, 255, 0.45);
+  transform-origin: left center;
+  animation: heroRuleDraw 1s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
+}
+
+/* Thumbnail + description */
+.hero .hero-bottom-row {
+  align-items: center;
+  gap: 28px;
+  margin-top: 38px;
+}
+.hero .property-video {
+  flex: 0 0 auto;
+  width: 236px;
+  height: 78px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.04);
+  transition: border-color 0.4s ease;
+}
+.hero .property-video img {
+  display: block;
+  border-radius: 1px;
+}
+/* Letterhead corner: amber / orange / red diagonal stripe */
+.hero .property-video::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 4px;
+  left: 4px;
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(135deg, var(--hero-red) 0 30%, #ec7a2c 30% 60%, var(--hero-amber) 60% 100%);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.hero .video-play {
+  top: 50%;
+  right: 12px;
+  width: 42px;
+  height: 42px;
+  padding-left: 0;
+  transform: translateY(-50%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(9, 11, 10, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+.hero .video-play svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.35s ease;
+}
+@media (hover: hover) {
+  .hero .property-video:hover {
+    border-color: rgba(245, 166, 35, 0.75);
+  }
+  .hero .property-video:hover .video-play {
+    background: var(--hero-amber);
+    border-color: var(--hero-amber);
+    color: #111;
+  }
+  .hero .property-video:hover .video-play svg {
+    transform: translate(2px, -2px);
   }
 }
+.hero .property-video:focus-visible {
+  outline: 2px solid var(--hero-amber);
+  outline-offset: 3px;
+}
+.hero .hero-description {
+  margin: 0;
+  padding: 4px 0 4px 24px;
+  max-width: 470px;
+  border-left: 1px solid rgba(255, 255, 255, 0.32);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: clamp(0.9375rem, calc(0.85rem + 0.3vw), 1.0625rem);
+  line-height: 1.65;
+}
+
+/* Right-side arrow: hairline circle with a slow ring */
+.hero .hero-arrow {
+  right: var(--hero-edge);
+  top: 50%;
+  width: 76px;
+  height: 76px;
+  margin-top: -38px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(9, 11, 10, 0.18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+.hero .hero-arrow::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  animation: heroRing 3.2s ease-out 1.6s infinite;
+}
+.hero .hero-arrow svg {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.35s ease;
+}
+.hero .hero-arrow:hover {
+  background: var(--hero-amber);
+  border-color: var(--hero-amber);
+  color: #111;
+}
+.hero .hero-arrow:hover svg {
+  transform: translate(2px, -2px);
+}
+.hero .hero-arrow:focus-visible,
+.hero .hero-scroll:focus-visible {
+  outline: 2px solid var(--hero-amber);
+  outline-offset: 4px;
+}
+
+/* Information row: label over value, separated like the presentation's header rules */
+.hero .hero-contact {
+  left: var(--hero-edge);
+  bottom: 50px;
+  display: flex;
+  gap: 56px;
+}
+.hero .hero-contact p {
+  margin: 0;
+  color: var(--hero-muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.hero .hero-contact strong {
+  display: block;
+  margin-top: 8px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.hero .hero-stat {
+  right: var(--hero-edge);
+  bottom: 46px;
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+}
+.hero .hero-stat strong {
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, calc(2rem + 2.4vw), 4.25rem);
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.hero .hero-stat p {
+  margin: 0 0 2px;
+  padding-left: 18px;
+  border-left: 1px solid rgba(255, 255, 255, 0.32);
+  color: var(--hero-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Discover: centred in the information row */
+.hero .hero-scroll {
+  bottom: 44px;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  transition: color 0.3s ease;
+}
+.hero .hero-scroll:hover {
+  color: #fff;
+}
+.hero .hero-scroll i {
+  height: 40px;
+  background: linear-gradient(to bottom, var(--hero-amber) 0 45%, transparent 45%);
+  background-size: 100% 200%;
+}
+
+@keyframes heroRuleDraw {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+@keyframes heroRing {
+  0% { transform: scale(0.9); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: scale(1.18); opacity: 0; }
+}
+
+/* Short desktop windows: tighten vertical rhythm */
+@media (min-width: 901px) and (max-height: 760px) {
+  .hero .hero-content { top: 124px; }
+  .hero .hero-eyebrow { margin-bottom: 20px; }
+  .hero .hero-bottom-row { margin-top: 28px; }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .hero { --hero-edge: 24px; --hero-bar: 112px; }
+  .hero .hero-content { top: 150px; right: 24px; }
+  .hero h1 { font-size: clamp(2.6rem, calc(1rem + 6vw), 4.25rem); }
+  .hero .hero-bottom-row { gap: 22px; }
+  .hero .hero-arrow { display: none; }
+  .hero .hero-contact { gap: 36px; bottom: 44px; }
+  .hero .hero-stat { bottom: 40px; }
+  .hero .hero-scroll { display: none; }
+}
+
+/* Mobile */
+@media (max-width: 680px) {
+  .hero { --hero-edge: 24px; --hero-bar: 96px; }
+  .hero .hero-overlay {
+    background: linear-gradient(180deg, rgba(9, 11, 10, 0.55) 0%, rgba(9, 11, 10, 0.4) 42%, rgba(9, 11, 10, 0.85) 100%);
+  }
+  .hero .hero-content { top: 124px; left: 24px; right: 24px; max-width: none; }
+  .hero .hero-eyebrow { gap: 12px; margin-bottom: 20px; font-size: 10.5px; letter-spacing: 0.2em; }
+  .hero .hero-eyebrow::after { display: none; }
+  .hero h1 { max-width: none; font-size: clamp(2.5rem, 11.5vw, 3.4rem); line-height: 1.04; }
+  .hero h1 span:last-child::after { flex-basis: 56px; }
+  .hero .hero-bottom-row { flex-direction: column; align-items: flex-start; gap: 18px; margin-top: 26px; }
+  .hero .property-video { width: 210px; height: 64px; }
+  .hero .video-play { width: 36px; height: 36px; right: 9px; }
+  .hero .video-play svg { width: 16px; height: 16px; }
+  .hero .hero-description { max-width: 320px; padding: 2px 0 2px 16px; font-size: 15px; line-height: 1.6; }
+  .hero .hero-contact { left: 24px; right: auto; bottom: 30px; max-width: calc(100% - 150px); gap: 0; }
+  .hero .hero-contact p:first-child { display: none; }
+  .hero .hero-contact p { font-size: 10px; }
+  .hero .hero-contact strong { margin-top: 6px; font-size: 13px; word-break: break-word; }
+  .hero .hero-stat { right: 24px; bottom: 28px; gap: 12px; }
+  .hero .hero-stat strong { font-size: 2.75rem; }
+  .hero .hero-stat p { padding-left: 12px; font-size: 9.5px; letter-spacing: 0.16em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero h1 span:last-child::after,
+  .hero .hero-arrow::after {
+    animation: none !important;
+  }
+  .hero .hero-arrow::after { opacity: 0; }
+}
+.hero .hero-description .desktop-break { display: none; }
+.hero .hero-description { max-width: 440px; }
+/* Discover: sits in the text column (it lives inside .hero-content, so
+   absolute bottom-centre placement was measured from the text block) */
+.hero .hero-scroll {
+  position: static;
+  transform: none;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  margin-top: 44px;
+  margin-left: calc(236px + 28px);
+}
+.hero .hero-scroll i {
+  width: 64px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--hero-amber) 0 45%, rgba(255, 255, 255, 0.28) 45%);
+  background-size: 200% 100%;
+  animation: heroScrollX 2.2s ease-in-out infinite;
+}
+@keyframes heroScrollX {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  .hero .hero-scroll { margin-top: 30px; }
+}
+@media (max-width: 900px) {
+  .hero .hero-scroll { display: inline-flex; margin-top: 36px; margin-left: calc(236px + 22px); }
+}
+@media (max-width: 680px) {
+  .hero .hero-scroll { display: none; }
+}
+
+/* ==========================================================================
+   Icon system: Lucide outline icons only, one line weight everywhere.
+   Strokes are kept at an absolute 1.5px whatever the icon's rendered size,
+   so small breadcrumb icons and large feature icons share the same weight.
+   Colour still comes from each component (currentColor / existing stroke).
+   Earlier per-component stroke widths and filled dots are neutralised here.
+   ========================================================================== */
+svg.lucide {
+  fill: none !important;
+  stroke-width: 1.5px !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  flex-shrink: 0;
+  vertical-align: middle;
+  overflow: visible;
+}
+svg.lucide * {
+  fill: none !important;
+  stroke: inherit !important;
+  stroke-width: inherit !important;
+  vector-effect: non-scaling-stroke;
+}
+
+/* FAQ toggle: Lucide plus; the open state removes the vertical stroke (minus) */
+.faq-item button i:before,
+.faq-item button i:after {
+  content: none;
+}
+.faq-item button i svg.lucide {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+}
+.faq-item button i svg.lucide path:last-child {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faq-item.is-open button i svg.lucide path:last-child {
+  transform: scaleY(0);
+}
+
+/* Lightbox, pagination and about back-to-top buttons previously used text glyphs */
+.lakeview-lightbox-close svg.lucide,
+.lakeview-lightbox-nav svg.lucide {
+  width: 22px;
+  height: 22px;
+}
+.projects-page-next svg.lucide,
+.about-dedicated-back svg.lucide {
+  width: 18px;
+  height: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item button i svg.lucide path:last-child { transition: none; }
+}
+
+/* Marquee separators: Lucide asterisk sized to the surrounding text */
+.footer-marquee b svg.lucide,
+.about-marquee b svg.lucide,
+.business-insights-marquee-group span svg.lucide {
+  width: 0.6em;
+  height: 0.6em;
+  vertical-align: 0.1em;
+}
+
+/* DYULOKA plot-mix and land-use tables share one column grid */
+[aria-labelledby="dyuloka-plots-title"] .lakeview-plot-table { table-layout: fixed; }

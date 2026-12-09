@@ -106,13 +106,11 @@ document.querySelectorAll('.faq-item button').forEach(button => {
         openItem.classList.remove('is-open');
         const openButton = openItem.querySelector('button');
         openButton.setAttribute('aria-expanded', 'false');
-        openButton.querySelector('i').textContent = '+';
       });
     }
 
     item.classList.toggle('is-open', open);
     button.setAttribute('aria-expanded', String(open));
-    button.querySelector('i').textContent = open ? '−' : '+';
   });
 });
 
@@ -171,7 +169,11 @@ if (form) {
       firstInvalid.focus();
       return;
     }
-    status.textContent = 'Your inquiry could not be sent because no submission service is configured. Please contact PR CONMIX by phone or email.';
+    const data = new FormData(form);
+    const subject = data.get('subject') || 'Website enquiry';
+    const body = `Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}`;
+    window.location.href = `mailto:direction@prconmix.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    status.textContent = 'Your email app has opened with your enquiry. Press send to deliver it, or call +91 98445 57731.';
   });
 }
 

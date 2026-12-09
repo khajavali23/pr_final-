@@ -1,303 +1,589 @@
+/* ==========================================================================
+   PR Ventures button system
+   Loaded last on every page, so these rules set the final look of every
+   button, link-button and icon button.
+
+   Brand basis
+   - Colours: logo amber #F5A623 and the near-black of the logotype (ink).
+   - Shape: the logo is built from square-cut strokes, so buttons use a
+     tight 3px corner instead of generic pills.
+   - Signature interaction ("ink sweep"): on hover a solid panel slides in
+     from the left behind the label, the button rises 2px with a soft
+     shadow and its arrow nudges in the direction it points. Press settles
+     it back down. One easing curve and one duration are used throughout.
+   ========================================================================== */
+
 :root {
-  --button-height: 46px;
-  --button-radius: 5px;
-  --button-font: var(--font-body);
-  --button-font-size: var(--type-ui);
-  --button-font-weight: var(--weight-semibold);
-  --button-transition-duration: 280ms;
-  --button-transition-easing: cubic-bezier(0.22, 1, 0.36, 1);
-  --button-primary-background: var(--lime);
-  --button-primary-hover-background: #e99c18;
-  --button-primary-foreground: var(--ink);
-  --button-border: rgba(32, 35, 31, 0.28);
-  --button-focus-ring: rgba(245, 166, 35, 0.55);
-  --button-hover-shadow: 0 7px 18px rgba(32, 35, 31, 0.14);
+  --btn-amber: #f5a623;
+  --btn-amber-deep: #e3940f;
+  --btn-ink: #1c201d;
+  --btn-radius: 3px;
+  --btn-height: 48px;
+  --btn-height-sm: 42px;
+  --btn-pad: 24px;
+  --btn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --btn-dur: 420ms;
+  --btn-dur-press: 140ms;
+  --btn-lift: -2px;
+  --btn-shadow: 0 12px 24px -14px rgba(20, 22, 20, 0.55), 0 2px 6px rgba(20, 22, 20, 0.08);
+  --btn-shadow-dark: 0 12px 26px -12px rgba(0, 0, 0, 0.7);
+  --btn-focus: 0 0 0 2px #fff, 0 0 0 4px var(--btn-amber);
+
+  /* names kept for any component still reading them */
+  --button-height: var(--btn-height);
+  --button-radius: var(--btn-radius);
+  --button-transition-duration: var(--btn-dur);
+  --button-transition-easing: var(--btn-ease);
+  --button-focus-ring: var(--btn-amber);
 }
 
+/* --------------------------------------------------------------------------
+   Skip link
+   -------------------------------------------------------------------------- */
 .skip-link {
   position: fixed;
   z-index: 1000;
   top: 12px;
   left: 12px;
   padding: 12px 16px;
-  border-radius: 4px;
-  background: var(--lime);
-  color: var(--ink);
+  border-radius: var(--btn-radius);
+  background: var(--btn-amber);
+  color: var(--btn-ink);
+  font-weight: 600;
   transform: translateY(calc(-100% - 16px));
+  transition: transform var(--btn-dur) var(--btn-ease);
 }
-
 .skip-link:focus {
   transform: translateY(0);
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
+  outline: none;
+  box-shadow: var(--btn-focus);
 }
 
+/* --------------------------------------------------------------------------
+   1. Primary and secondary buttons
+   Primary: amber, ink sweep on hover (label turns white, arrow amber).
+   Secondary: hairline outline, amber sweep on hover (label turns ink).
+   Covers every CTA: header "Get In Touch", section CTAs, project/service
+   CTAs, form submits, filter search, gallery and pagination controls.
+   -------------------------------------------------------------------------- */
 .button-primary,
 .button-secondary {
-  height: var(--button-height);
-  min-height: var(--button-height);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: auto;
+  min-height: var(--btn-height);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 0 20px;
+  gap: 10px;
+  padding: 0 var(--btn-pad);
   border: 1px solid transparent;
-  border-radius: var(--button-radius);
-  font-family: var(--button-font);
+  border-radius: var(--btn-radius);
+  font-family: var(--font-body);
   font-size: var(--type-ui);
-  font-weight: var(--button-font-weight);
-  letter-spacing: var(--tracking-ui);
+  font-weight: 600;
+  letter-spacing: 0.01em;
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition:
-    color var(--button-transition-duration) var(--button-transition-easing),
-    background-color var(--button-transition-duration) var(--button-transition-easing),
-    border-color var(--button-transition-duration) var(--button-transition-easing),
-    box-shadow var(--button-transition-duration) var(--button-transition-easing),
-    transform var(--button-transition-duration) var(--button-transition-easing);
+    color var(--btn-dur) var(--btn-ease),
+    border-color var(--btn-dur) var(--btn-ease),
+    box-shadow var(--btn-dur) var(--btn-ease),
+    transform var(--btn-dur) var(--btn-ease);
+}
+.button-primary::before,
+.button-secondary::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--btn-dur) var(--btn-ease);
+}
+.button-primary svg.lucide,
+.button-secondary svg.lucide {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--btn-dur) var(--btn-ease), color var(--btn-dur) var(--btn-ease);
 }
 
 .button-primary {
-  border-color: var(--button-primary-background);
-  background: var(--button-primary-background);
-  color: var(--button-primary-foreground);
+  border-color: var(--btn-amber);
+  background: var(--btn-amber);
+  color: var(--btn-ink);
 }
-
-.button-primary:hover:not(:disabled) {
-  border-color: var(--button-primary-hover-background);
-  background: var(--button-primary-hover-background);
-  color: var(--button-primary-foreground);
-  box-shadow: var(--button-hover-shadow);
-  transform: translateY(-2px);
+.button-primary::before {
+  background: var(--btn-ink);
 }
 
 .button-secondary {
-  border-color: var(--button-border);
+  border-color: rgba(28, 32, 29, 0.24);
   background: transparent;
   color: inherit;
 }
-
-.button-secondary:hover:not(:disabled) {
-  border-color: var(--button-primary-background);
-  background: rgba(245, 166, 35, 0.08);
-  color: inherit;
-  box-shadow: var(--button-hover-shadow);
-  transform: translateY(-2px);
+.button-secondary::before {
+  background: var(--btn-amber);
 }
 
+/* Selected states (tabs, current page): solid amber, no sweep */
+.button-secondary.active,
+.button-secondary.is-active,
+.button-secondary[aria-current="page"],
+.button-secondary[aria-selected="true"] {
+  border-color: var(--btn-amber);
+  background: var(--btn-amber);
+  color: var(--btn-ink);
+}
+
+/* Header CTA is a touch more compact */
+.header-actions .nav-cta.button-primary {
+  min-height: 44px;
+  padding-inline: 20px;
+}
+
+/* Tabs (PR CONMIX capabilities, project gallery): same shape as all buttons */
+.valuation-tabs .button-secondary,
+.lakeview-gallery-tabs .button-secondary {
+  min-height: var(--btn-height-sm);
+  padding-inline: 20px;
+  border-radius: var(--btn-radius);
+}
+.valuation-tabs .button-secondary.active,
+.lakeview-gallery-tabs .button-secondary.is-active {
+  border-color: var(--btn-amber);
+  background: var(--btn-amber);
+  color: var(--btn-ink);
+}
+
+/* Tab hover is a light tint so it never looks like the selected tab */
+.valuation-tabs .button-secondary::before,
+.lakeview-gallery-tabs .button-secondary::before {
+  background: rgba(245, 166, 35, 0.16);
+}
+
+/* Square pagination buttons */
+.projects-page-button.button-secondary {
+  width: 42px;
+  min-width: 42px;
+  min-height: 42px;
+  height: 42px;
+  padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. Icon buttons (circular): hero arrow, highlight prev/next, back-to-top,
+   gallery viewer controls, About page arrows
+   -------------------------------------------------------------------------- */
+.hero-arrow,
+.testimonial-prev,
+.testimonial-next,
+.back-to-top,
+.footer-back-to-top,
+.about-intro-arrow,
+.about-dedicated-back,
+.lakeview-lightbox-close,
+.lakeview-lightbox-nav,
+.property-video .video-play {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--btn-dur) var(--btn-ease),
+    border-color var(--btn-dur) var(--btn-ease),
+    color var(--btn-dur) var(--btn-ease),
+    box-shadow var(--btn-dur) var(--btn-ease),
+    transform var(--btn-dur) var(--btn-ease);
+}
+:is(.hero-arrow, .testimonial-prev, .testimonial-next, .back-to-top, .footer-back-to-top,
+    .about-intro-arrow, .about-dedicated-back, .lakeview-lightbox-close, .lakeview-lightbox-nav,
+    .property-video .video-play) svg.lucide {
+  transition: transform var(--btn-dur) var(--btn-ease);
+}
+
+/* --------------------------------------------------------------------------
+   3. Text links that act as buttons: underline redraws, arrow nudges
+   -------------------------------------------------------------------------- */
+.pr-conmix-link,
+.hero-scroll {
+  -webkit-tap-highlight-color: transparent;
+}
+.pr-conmix-link span {
+  padding-bottom: 3px;
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+  text-decoration: none;
+}
+.pr-conmix-link svg.lucide {
+  transition: transform var(--btn-dur) var(--btn-ease), color var(--btn-dur) var(--btn-ease);
+}
+
+/* Main navigation: current-page indicator
+   The link for the page being viewed carries aria-current (set in each page's
+   HTML, so it is correct on refresh and direct visits with no script).
+   Current page: solid amber hairline that draws in from the left on load.
+   Hover / focus on other links: a faint white hairline, never amber, so the
+   two states can't be confused. */
+.main-nav > a {
+  --nav-line-gap: 7px;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+.main-nav > a[aria-current] {
+  opacity: 1;
+  color: #fff;
+}
+@media (min-width: 901px) {
+  .main-nav > a {
+    white-space: nowrap;
+    opacity: 0.8;
+    transition: opacity var(--btn-dur) var(--btn-ease);
+  }
+  .main-nav > a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--nav-line-gap) * -1);
+    height: 1px;
+    background: rgba(255, 255, 255, 0.55);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform var(--btn-dur) var(--btn-ease);
+    pointer-events: none;
+  }
+  .main-nav > a[aria-current] {
+    opacity: 1;
+  }
+  .main-nav > a[aria-current]::after {
+    height: 1.5px;
+    background: var(--btn-amber);
+    transform: scaleX(1);
+    transform-origin: left center;
+    animation: navIndicatorIn 900ms var(--btn-ease) 150ms both;
+  }
+  .main-nav > a:not([aria-current]):focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+@keyframes navIndicatorIn {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Tablet (681–900px): the inline links do not fit beside the logo and the
+   Get In Touch button, so the existing menu toggle opens the same dropdown
+   the phone layout uses. */
+@media (min-width: 681px) and (max-width: 900px) {
+  .menu-toggle {
+    display: flex;
+    order: 3;
+    margin-left: 12px;
+  }
+  .main-nav {
+    position: absolute;
+    top: 100%;
+    left: calc(var(--container-gutter-total) / -2);
+    right: calc(var(--container-gutter-total) / -2);
+    transform: translateY(-12px);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 10px calc(var(--container-gutter-total) / 2) 22px;
+    background: rgba(25, 28, 26, 0.98);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s var(--btn-ease), transform 0.35s var(--btn-ease);
+  }
+  .site-header.scrolled .main-nav {
+    left: 0;
+    right: 0;
+  }
+  .main-nav.open {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .main-nav > a {
+    width: 100%;
+    padding: 12px 4px;
+  }
+}
+
+/* Dropdown menu (tablet and phone): the current page is amber with an amber
+   hairline under its text; links in a closed menu are taken out of the tab
+   order. */
+@media (max-width: 900px) {
+  .main-nav {
+    visibility: hidden;
+    transition-property: opacity, transform, visibility;
+    transition-duration: 0.35s, 0.35s, 0s;
+    transition-delay: 0s, 0s, 0.35s;
+  }
+  .main-nav.open {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .main-nav > a {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 8px;
+    text-decoration-color: transparent;
+    transition: color var(--btn-dur) var(--btn-ease), padding-left var(--btn-dur) var(--btn-ease),
+      text-decoration-color var(--btn-dur) var(--btn-ease);
+  }
+  .main-nav > a[aria-current] {
+    color: var(--btn-amber);
+    text-decoration-color: var(--btn-amber);
+  }
+  .main-nav > a:active {
+    padding-left: 10px;
+  }
+}
+
+/* Footer links */
+.footer-column nav a {
+  transition: color var(--btn-dur) var(--btn-ease);
+}
+
+/* Menu toggle */
+.menu-toggle {
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color var(--btn-dur) var(--btn-ease), background-color var(--btn-dur) var(--btn-ease);
+}
+
+/* List rows that are buttons (FAQ questions, business service list):
+   a quiet tint only, never a lift or shadow */
+.faq-item button,
+.business-service {
+  transition:
+    height 380ms var(--btn-ease),
+    color var(--btn-dur) var(--btn-ease),
+    background-color var(--btn-dur) var(--btn-ease);
+}
+
+/* --------------------------------------------------------------------------
+   Hover (pointer devices only, so touch screens never get "stuck" hovers)
+   -------------------------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+  .button-primary:hover:not(:disabled):not([aria-disabled="true"]),
+  .button-secondary:hover:not(:disabled):not([aria-disabled="true"]) {
+    transform: translateY(var(--btn-lift));
+    box-shadow: var(--btn-shadow);
+  }
+  .button-primary:hover:not(:disabled):not([aria-disabled="true"]) {
+    border-color: var(--btn-amber);
+    background: var(--btn-amber);
+    color: #fff;
+  }
+  .button-primary:hover:not(:disabled):not([aria-disabled="true"]) svg.lucide {
+    color: var(--btn-amber);
+  }
+  .button-secondary:hover:not(:disabled):not([aria-disabled="true"]) {
+    border-color: var(--btn-amber);
+    color: var(--btn-ink);
+  }
+  .button-primary:hover:not(:disabled):not([aria-disabled="true"])::before,
+  .button-secondary:hover:not(:disabled):not([aria-disabled="true"])::before {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+  /* selected tabs stay put */
+  :is(.button-secondary.active, .button-secondary.is-active, .button-secondary[aria-current="page"]):hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Icon buttons: rise and fill amber */
+  :is(.hero-arrow, .testimonial-prev, .testimonial-next, .footer-back-to-top,
+      .about-intro-arrow, .about-dedicated-back, .lakeview-lightbox-close, .lakeview-lightbox-nav):hover {
+    border-color: var(--btn-amber);
+    background: var(--btn-amber);
+    color: var(--btn-ink);
+    box-shadow: var(--btn-shadow-dark);
+    transform: translateY(var(--btn-lift));
+  }
+  /* amber-at-rest icon buttons invert to ink */
+  .back-to-top:hover {
+    background: var(--btn-ink);
+    color: var(--btn-amber);
+    box-shadow: var(--btn-shadow);
+    transform: translateY(var(--btn-lift));
+  }
+  .property-video:hover .video-play {
+    border-color: var(--btn-amber);
+    background: var(--btn-amber);
+    color: var(--btn-ink);
+  }
+
+  /* Arrow nudges, in the direction each arrow points (no spinning) */
+  :is(.button-primary, .button-secondary, .hero-arrow, .about-intro-arrow, .pr-conmix-link, .property-video):hover svg.lucide-arrow-up-right {
+    transform: translate(2px, -2px);
+  }
+  :is(.back-to-top, .about-dedicated-back):hover svg.lucide-arrow-up {
+    transform: translateY(-2px);
+  }
+  :is(.testimonial-next, .lakeview-lightbox-next, .button-secondary):hover :is(svg.lucide-arrow-right, svg.lucide-chevron-right) {
+    transform: translateX(2px);
+  }
+  :is(.testimonial-prev, .lakeview-lightbox-previous):hover :is(svg.lucide-arrow-left, svg.lucide-chevron-left) {
+    transform: translateX(-2px);
+  }
+
+  /* Text links */
+  .pr-conmix-link:hover span {
+    animation: btnUnderline var(--btn-dur) var(--btn-ease);
+  }
+  .pr-conmix-link:hover svg.lucide {
+    color: var(--btn-amber);
+  }
+  .hero-scroll:hover {
+    color: #fff;
+  }
+  .main-nav > a:hover {
+    opacity: 1;
+  }
+  .main-nav > a:not([aria-current]):hover::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+  .footer-column nav a:hover {
+    color: var(--btn-amber);
+  }
+  .menu-toggle:hover {
+    border-color: var(--btn-amber);
+  }
+
+  /* List rows */
+  .faq-item button:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+  }
+  .business-service:hover {
+    background-color: rgba(245, 166, 35, 0.06);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Pressed: settles back down quickly (works for touch as well)
+   -------------------------------------------------------------------------- */
 .button-primary:active:not(:disabled),
-.button-secondary:active:not(:disabled) {
+.button-secondary:active:not(:disabled),
+:is(.hero-arrow, .testimonial-prev, .testimonial-next, .back-to-top, .footer-back-to-top,
+    .about-intro-arrow, .about-dedicated-back, .lakeview-lightbox-close, .lakeview-lightbox-nav):active {
+  transform: translateY(0) scale(0.97);
   box-shadow: none;
-  transform: translateY(0) scale(0.985);
+  transition-duration: var(--btn-dur-press);
+}
+/* Touch feedback on primary: the sweep fills while the finger is down */
+@media (hover: none) {
+  .button-primary:active:not(:disabled)::before,
+  .button-secondary:active:not(:disabled)::before {
+    transform: scaleX(1);
+    transform-origin: left center;
+    transition-duration: 200ms;
+  }
+  .button-primary:active:not(:disabled) {
+    color: #fff;
+  }
+  :is(.hero-arrow, .testimonial-prev, .testimonial-next, .about-intro-arrow,
+      .about-dedicated-back, .lakeview-lightbox-close, .lakeview-lightbox-nav):active {
+    border-color: var(--btn-amber);
+    background: var(--btn-amber);
+    color: var(--btn-ink);
+  }
+  .faq-item button:active,
+  .business-service:active {
+    background-color: rgba(245, 166, 35, 0.08);
+  }
 }
 
+/* --------------------------------------------------------------------------
+   Focus (keyboard): white gap + amber ring, readable on light and dark
+   -------------------------------------------------------------------------- */
 .button-primary:focus-visible,
 .button-secondary:focus-visible,
-button:focus-visible,
-a[role="button"]:focus-visible {
-  outline: 2px solid var(--button-focus-ring);
-  outline-offset: 3px;
+:is(.hero-arrow, .testimonial-prev, .testimonial-next, .back-to-top, .footer-back-to-top,
+    .about-intro-arrow, .about-dedicated-back, .lakeview-lightbox-close, .lakeview-lightbox-nav,
+    .menu-toggle, .property-video, .project-card, .lakeview-photo):focus-visible {
+  outline: none;
+  box-shadow: var(--btn-focus);
 }
-
-.header-actions .nav-cta.button-primary {
-  padding-inline: 20px;
-}
-
-.hero-arrow:focus-visible,
-.about-intro-arrow:focus-visible,
-.about-dedicated-back:focus-visible,
-.contact-back-to-top:focus-visible,
-.faq-back-to-top:focus-visible,
-.footer-back-to-top:focus-visible,
-.back-to-top:focus-visible {
-  outline: 2px solid var(--button-focus-ring);
-  outline-offset: 3px;
-}
-
-.valuation-tabs button,
-.lakeview-gallery-tabs button,
-.projects-page-button,
-.lakeview-view-all {
-  font-family: var(--button-font);
-  font-weight: var(--button-font-weight);
-  transition:
-    color var(--button-transition-duration) var(--button-transition-easing),
-    background-color var(--button-transition-duration) var(--button-transition-easing),
-    border-color var(--button-transition-duration) var(--button-transition-easing),
-    box-shadow var(--button-transition-duration) var(--button-transition-easing),
-    transform var(--button-transition-duration) var(--button-transition-easing);
-}
-
-.valuation-tabs button,
-.lakeview-gallery-tabs button {
-  min-height: var(--button-height);
-  padding-inline: 20px;
-  border-radius: var(--button-radius);
-  font-size: var(--type-ui);
-}
-
-.valuation-tabs button:hover:not(:disabled),
-.lakeview-gallery-tabs button:hover:not(:disabled),
-.projects-page-button:hover:not(:disabled),
-.lakeview-view-all:hover:not(:disabled) {
-  box-shadow: var(--button-hover-shadow);
-  transform: translateY(-2px);
-}
-
-.valuation-tabs button:active:not(:disabled),
-.lakeview-gallery-tabs button:active:not(:disabled),
-.projects-page-button:active:not(:disabled),
-.lakeview-view-all:active:not(:disabled) {
-  box-shadow: none;
-  transform: translateY(0) scale(0.985);
-}
-
-.projects-page-button {
-  width: 40px;
-  height: 40px;
-  min-width: 40px;
-  min-height: 40px;
-  padding: 0;
-  border-radius: 5px;
-  font-size: var(--type-ui);
-  outline-offset: 3px;
-}
-
-button:not(.lakeview-photo),
-a[role="button"] {
-  font-family: var(--button-font);
-}
-
-button:not(.lakeview-photo) {
-  transition:
-    color var(--button-transition-duration) var(--button-transition-easing),
-    background-color var(--button-transition-duration) var(--button-transition-easing),
-    border-color var(--button-transition-duration) var(--button-transition-easing),
-    box-shadow var(--button-transition-duration) var(--button-transition-easing),
-    transform var(--button-transition-duration) var(--button-transition-easing),
-    opacity var(--button-transition-duration) var(--button-transition-easing),
-    visibility var(--button-transition-duration) var(--button-transition-easing);
-}
-
-button:not(.lakeview-photo):not(:disabled):hover {
-  box-shadow: var(--button-hover-shadow);
-  transform: translateY(-2px);
-}
-
-.business-service:hover {
-  background-color: rgba(245, 166, 35, 0.05);
-}
-
-.faq-item button {
-  transition:
-    height 380ms cubic-bezier(0.22, 1, 0.36, 1),
-    color var(--button-transition-duration) var(--button-transition-easing),
-    background-color var(--button-transition-duration) var(--button-transition-easing),
-    box-shadow var(--button-transition-duration) var(--button-transition-easing),
-    transform var(--button-transition-duration) var(--button-transition-easing);
-}
-
-.faq-item button:hover {
-  background-color: rgba(255, 255, 255, 0.025);
-}
-
-button:not(.lakeview-photo):active:not(:disabled) {
-  box-shadow: none;
-  transform: translateY(0) scale(0.985);
-}
-
+.main-nav > a:focus-visible,
+.footer-column nav a:focus-visible,
+.pr-conmix-link:focus-visible,
+.hero-scroll:focus-visible,
+.faq-item button:focus-visible,
 .business-service:focus-visible,
-.lakeview-photo:focus-visible {
-  outline: 2px solid var(--button-focus-ring);
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--btn-amber);
   outline-offset: 3px;
 }
 
-.business-service:active {
-  color: var(--lime);
+/* --------------------------------------------------------------------------
+   Disabled and busy
+   -------------------------------------------------------------------------- */
+.button-primary:disabled,
+.button-secondary:disabled,
+.button-primary[aria-disabled="true"],
+.button-secondary[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
 }
-
-.back-to-top:hover,
-.footer-back-to-top:hover,
-.faq-back-to-top:hover,
-.contact-back-to-top:hover,
-.about-dedicated-back:hover,
-.about-intro-arrow:hover,
-.hero-arrow:hover,
-.testimonial-controls button:hover,
-.testimonial-prev:hover,
-.testimonial-next:hover,
-.lakeview-lightbox-close:hover,
-.lakeview-lightbox-nav:hover {
-  box-shadow: var(--button-hover-shadow);
-}
-
-.about-dedicated-back,
-.contact-back-to-top,
-.faq-back-to-top,
-.footer-back-to-top,
-.about-intro-arrow {
-  transition:
-    background-color var(--button-transition-duration) var(--button-transition-easing),
-    box-shadow var(--button-transition-duration) var(--button-transition-easing),
-    transform var(--button-transition-duration) var(--button-transition-easing);
-}
-
-.about-dedicated-back:hover,
-.contact-back-to-top:hover,
-.faq-back-to-top:hover,
-.footer-back-to-top:hover,
-.about-intro-arrow:hover {
-  transform: translateY(-2px);
-}
-
-.hero-arrow {
-  translate: 0 0;
-  transition: translate var(--button-transition-duration) var(--button-transition-easing);
-}
-
-.hero-arrow:hover {
-  translate: 0 -2px;
-}
-
-.back-to-top:active,
-.footer-back-to-top:active,
-.faq-back-to-top:active,
-.contact-back-to-top:active,
-.about-dedicated-back:active,
-.about-intro-arrow:active,
-.hero-arrow:active,
-.testimonial-controls button:active,
-.testimonial-prev:active,
-.testimonial-next:active,
-.lakeview-lightbox-close:active,
-.lakeview-lightbox-nav:active {
-  transform: scale(0.97);
-}
-
-.hero-arrow:active {
-  translate: 0 0;
-}
-
 .contact-message-submit:disabled {
   cursor: wait;
 }
 
+@keyframes btnUnderline {
+  0% { background-size: 0 1px; }
+  100% { background-size: 100% 1px; }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion: colour changes stay, movement goes
+   -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .button-primary,
   .button-secondary,
-  .valuation-tabs button,
-  .lakeview-gallery-tabs button,
-  .projects-page-button,
-  .lakeview-view-all,
-  .about-dedicated-back,
-  .contact-back-to-top,
-  .faq-back-to-top,
-  .footer-back-to-top,
-  .about-intro-arrow,
-  .hero-arrow,
-  button {
-    transition-duration: 1ms;
+  .button-primary::before,
+  .button-secondary::before,
+  .button-primary svg.lucide,
+  .button-secondary svg.lucide,
+  :is(.hero-arrow, .testimonial-prev, .testimonial-next, .back-to-top, .footer-back-to-top,
+      .about-intro-arrow, .about-dedicated-back, .lakeview-lightbox-close, .lakeview-lightbox-nav,
+      .property-video .video-play),
+  :is(.hero-arrow, .testimonial-prev, .testimonial-next, .back-to-top, .footer-back-to-top,
+      .about-intro-arrow, .about-dedicated-back, .lakeview-lightbox-close, .lakeview-lightbox-nav) svg.lucide,
+  .main-nav > a::after,
+  .main-nav > a[aria-current]::after,
+  .main-nav,
+  .main-nav > a,
+  .skip-link {
+    transition-duration: 1ms !important;
   }
+  .button-primary:hover,
+  .button-secondary:hover,
+  :is(.hero-arrow, .testimonial-prev, .testimonial-next, .back-to-top, .footer-back-to-top,
+      .about-intro-arrow, .about-dedicated-back, .lakeview-lightbox-close, .lakeview-lightbox-nav):hover,
+  :is(.button-primary, .button-secondary, .hero-arrow, .testimonial-prev, .testimonial-next,
+      .back-to-top, .about-intro-arrow, .about-dedicated-back, .lakeview-lightbox-close,
+      .lakeview-lightbox-nav, .pr-conmix-link, .property-video):hover svg.lucide {
+    transform: none !important;
+  }
+  .main-nav > a[aria-current]::after {
+    animation: none;
+  }
+  .pr-conmix-link:hover span {
+    animation: none;
+  }
+}
+
+/* Filter bar fields share the button corner so the row reads as one unit */
+.projects-filters .projects-filter select {
+  border-radius: var(--btn-radius);
 }

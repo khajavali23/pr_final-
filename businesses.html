@@ -20,17 +20,12 @@
     <a class="brand" href="index.html" aria-label="PR Ventures home"><img class="brand-logo" src="assets/images/pr-ventures-logo.png" alt="PR Ventures — Building Beyond Boundaries"></a>
     <button class="menu-toggle" type="button"
         aria-label="Open menu" aria-expanded="false">
-  <svg class="menu-icon" viewBox="0 0 24 24"
-       fill="none" stroke="currentColor"
-       stroke-width="1.8" stroke-linecap="round"
-       aria-hidden="true">
-    <path d="M3 6h18M3 12h18M3 18h18"/>
-  </svg>
+  <i data-lucide="menu" class="menu-icon" aria-hidden="true"></i>
 </button>
    <nav class="main-nav" aria-label="Main navigation">
     <a href="index.html">Home</a>
     <a href="about-us.html">About Us</a>
-    <a href="businesses.html">Our Businesses</a>
+    <a href="businesses.html" aria-current="page">Our Businesses</a>
     <a href="projects.html">Our Projects</a>
     <a href="contact.html">Contact Us</a>
 </nav>
@@ -41,22 +36,18 @@
   </header>
 
   <main id="main-content" tabindex="-1">
-    <section class="about-hero" aria-labelledby="about-title">
+    <section class="about-hero page-hero-businesses" aria-labelledby="about-title">
       <div class="about-hero-overlay"></div>
       <div class="about-hero-content">
         <h1 id="about-title">Our Businesses</h1>
        <nav class="about-breadcrumb" aria-label="Breadcrumb">
   <a href="index.html">
-    <svg viewBox="0 0 24 24" fill="none">
-      <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>
-    </svg>
+    <i data-lucide="house" aria-hidden="true"></i>
     Home
   </a>
 
   <span class="breadcrumb-divider">
-    <svg viewBox="0 0 24 24" fill="none">
-      <path d="m9 18 6-6-6-6"/>
-    </svg>
+    <i data-lucide="chevron-right" aria-hidden="true"></i>
   </span>
 
   <span class="breadcrumb-current" aria-current="page">
@@ -112,12 +103,12 @@
       <div class="business-insights-marquee" aria-label="PR CONMIX company tagline">
         <div class="business-insights-marquee-track">
           <div class="business-insights-marquee-group">
-            <span>✳</span> A Concrete That Withstands Time
-            <span>✳</span> A Concrete That Withstands Time
+            <span><i data-lucide="asterisk" aria-hidden="true"></i></span> A Concrete That Withstands Time
+            <span><i data-lucide="asterisk" aria-hidden="true"></i></span> A Concrete That Withstands Time
           </div>
           <div class="business-insights-marquee-group" aria-hidden="true">
-            <span>✳</span> A Concrete That Withstands Time
-            <span>✳</span> A Concrete That Withstands Time
+            <span><i data-lucide="asterisk" aria-hidden="true"></i></span> A Concrete That Withstands Time
+            <span><i data-lucide="asterisk" aria-hidden="true"></i></span> A Concrete That Withstands Time
           </div>
         </div>
       </div>
@@ -200,12 +191,12 @@
     <div class="footer-marquee" aria-hidden="true">
       <div class="footer-marquee-track">
         <div class="footer-marquee-group">
-          <span>A Concrete That Withstands Time</span><b>✳</b>
-          <span>A Concrete That Withstands Time</span><b>✳</b>
+          <span>A Concrete That Withstands Time</span><b><i data-lucide="asterisk" aria-hidden="true"></i></b>
+          <span>A Concrete That Withstands Time</span><b><i data-lucide="asterisk" aria-hidden="true"></i></b>
         </div>
         <div class="footer-marquee-group" aria-hidden="true">
-          <span>A Concrete That Withstands Time</span><b>✳</b>
-          <span>A Concrete That Withstands Time</span><b>✳</b>
+          <span>A Concrete That Withstands Time</span><b><i data-lucide="asterisk" aria-hidden="true"></i></b>
+          <span>A Concrete That Withstands Time</span><b><i data-lucide="asterisk" aria-hidden="true"></i></b>
         </div>
       </div>
     </div>
@@ -217,54 +208,41 @@
           <small>PR Ventures<br>PR CONMIX PVT. LTD.</small>
         </div>
         <div class="footer-column">
-          <h3><i></i>Quick Links</h3>
-          <nav aria-label="Quick links">
-            <a href="index.html#top">Home</a><a href="about-us.html">About Us</a><a href="projects.html">Our Projects</a>
-          </nav>
-        </div>
-        <div class="footer-column">
-          <h3><i></i>Company</h3>
-          <nav aria-label="Company">
-            <a href="projects/lakeview.html">Farmland &amp; Villa Project</a><a href="contact.html">Contact Us</a><a href="mailto:direction@prconmix.com">Email PR CONMIX</a>
-          </nav>
-        </div>
-        <div class="footer-column">
-          <h3><i></i>Resources</h3>
-          <nav aria-label="Resources">
-            <a href="projects/dyuloka.html">DYULOKA</a><a href="projects.html">Future Developments</a><a href="contact.html">Enquiries</a>
-          </nav>
-        </div>
-        <div class="footer-column">
-          <h3><i></i>Contact</h3>
-          <nav aria-label="Contact">
-            <a href="tel:+919844557731">+91 98445 57731</a><a href="tel:+919738478753">+91 97384 78753</a>
-          </nav>
-        </div>
+            <h3><i></i>Quick Links</h3>
+            <nav aria-label="Quick links">
+              <a href="index.html#top">Home</a><a href="about-us.html">About Us</a><a href="businesses.html">Our Businesses</a><a href="projects.html">Our Projects</a><a href="contact.html">Contact Us</a>
+            </nav>
+          </div>
+          <div class="footer-column">
+            <h3><i></i>Our Ventures</h3>
+            <nav aria-label="Our ventures">
+              <a href="businesses.html">PR CONMIX</a><a href="projects/dyuloka.html">DYULOKA</a><a href="projects/lakeview.html">Farmland &amp; Villa Project</a>
+            </nav>
+          </div>
+          <div class="footer-column">
+            <h3><i></i>PR CONMIX</h3>
+            <nav aria-label="PR CONMIX contact">
+              <a href="tel:+919844557731">+91 98445 57731</a><a href="tel:+919738478753">+91 97384 78753</a><a href="mailto:direction@prconmix.com">direction<wbr>@prconmix.com</a>
+            </nav>
+          </div>
+          <div class="footer-column">
+            <h3><i></i>DYULOKA Enquiries</h3>
+            <nav aria-label="DYULOKA enquiries">
+              <a href="tel:+919742588833">+91 97425 88833</a>
+            </nav>
+          </div>
       </div>
     </div>
     
       
    </footer>
-
-    <a
-    href="https://wa.me/919392469442?text=Hello%20PR%20Ventures%2C%20I%20am%20interested%20in%20your%20projects."
-    class="whatsapp-float"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Chat with PR Ventures on WhatsApp"
-  >
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <path fill="currentColor" d="M16 .5C7.45.5.5 7.45.5 16c0 2.73.72 5.4 2.09 7.75L.5 31.5l7.97-2.05A15.42 15.42 0 0 0 16 31.5c8.55 0 15.5-6.95 15.5-15.5S24.55.5 16 .5Zm0 28.35c-2.35 0-4.65-.63-6.65-1.82l-.48-.28-4.74 1.22 1.23-4.62-.31-.49A12.8 12.8 0 1 1 16 28.85Zm7.03-9.59c-.38-.19-2.24-1.1-2.59-1.22-.35-.13-.6-.19-.85.19-.25.38-.98 1.22-1.2 1.47-.22.25-.44.28-.82.09-.38-.19-1.6-.59-3.05-1.88-1.13-1-1.89-2.24-2.11-2.62-.22-.38-.02-.59.17-.78.17-.17.38-.44.57-.66.19-.22.25-.38.38-.63.13-.25.06-.47-.03-.66-.1-.19-.85-2.05-1.16-2.81-.31-.74-.62-.64-.85-.65h-.73c-.25 0-.66.09-1.01.47-.35.38-1.33 1.3-1.33 3.16s1.36 3.67 1.55 3.92c.19.25 2.68 4.09 6.49 5.73.91.39 1.62.63 2.17.81.91.29 1.74.25 2.4.15.73-.11 2.24-.92 2.56-1.81.31-.89.31-1.65.22-1.81-.1-.16-.35-.25-.73-.44Z"/>
-    </svg>
-  </a>
+    <a href="https://wa.me/919392469442?text=Hello%20PR%20Ventures%2C%20I%20am%20interested%20in%20your%20projects." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat with PR Ventures on WhatsApp">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path fill="currentColor" d="M16 .5C7.45.5.5 7.45.5 16c0 2.73.72 5.4 2.09 7.75L.5 31.5l7.97-2.05A15.42 15.42 0 0 0 16 31.5c8.55 0 15.5-6.95 15.5-15.5S24.55.5 16 .5Zm0 28.35c-2.35 0-4.65-.63-6.65-1.82l-.48-.28-4.74 1.22 1.23-4.62-.31-.49A12.8 12.8 0 1 1 16 28.85Zm7.03-9.59c-.38-.19-2.24-1.1-2.59-1.22-.35-.13-.6-.19-.85.19-.25.38-.98 1.22-1.2 1.47-.22.25-.44.28-.82.09-.38-.19-1.6-.59-3.05-1.88-1.13-1-1.89-2.24-2.11-2.62-.22-.38-.02-.59.17-.78.17-.17.38-.44.57-.66.19-.22.25-.38.38-.63.13-.25.06-.47-.03-.66-.1-.19-.85-2.05-1.16-2.81-.31-.74-.62-.64-.85-.65h-.73c-.25 0-.66.09-1.01.47-.35.38-1.33 1.3-1.33 3.16s1.36 3.67 1.55 3.92c.19.25 2.68 4.09 6.49 5.73.91.39 1.62.63 2.17.81.91.29 1.74.25 2.4.15.73-.11 2.24-.92 2.56-1.81.31-.89.31-1.65.22-1.81-.1-.16-.35-.25-.73-.44Z"></path>
+        </svg>
+    </a>
   <button class="back-to-top" id="backToTop" aria-label="Back to top">
-  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M12 19V5M5 12l7-7 7 7"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"/>
-  </svg>
+  <i data-lucide="arrow-up" aria-hidden="true"></i>
 </button>
 
   <script src="js/about.js"></script>

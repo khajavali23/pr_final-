@@ -20,19 +20,14 @@
     <a class="brand" href="index.html" aria-label="PR Ventures home"><img class="brand-logo" src="assets/images/pr-ventures-logo.png" alt="PR Ventures — Building Beyond Boundaries"></a>
     <button class="menu-toggle" type="button"
         aria-label="Open menu" aria-expanded="false">
-  <svg class="menu-icon" viewBox="0 0 24 24"
-       fill="none" stroke="currentColor"
-       stroke-width="1.8" stroke-linecap="round"
-       aria-hidden="true">
-    <path d="M3 6h18M3 12h18M3 18h18"/>
-  </svg>
+  <i data-lucide="menu" class="menu-icon" aria-hidden="true"></i>
 </button>
    <nav class="main-nav" aria-label="Main navigation">
     <a href="index.html">Home</a>
     <a href="about-us.html">About Us</a>
     <a href="businesses.html">Our Businesses</a>
     <a href="projects.html">Our Projects</a>
-    <a href="contact.html">Contact Us</a>
+    <a href="contact.html" aria-current="page">Contact Us</a>
 </nav>
     <div class="header-actions">
       
@@ -41,22 +36,18 @@
   </header>
 
   <main id="main-content" tabindex="-1">
-    <section class="about-hero" aria-labelledby="about-title">
+    <section class="about-hero page-hero-contact" aria-labelledby="about-title">
       <div class="about-hero-overlay"></div>
       <div class="about-hero-content">
         <h1 id="about-title">Contact Us</h1>
        <nav class="about-breadcrumb" aria-label="Breadcrumb">
   <a href="index.html">
-    <svg viewBox="0 0 24 24" fill="none">
-      <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>
-    </svg>
+    <i data-lucide="house" aria-hidden="true"></i>
     Home
   </a>
 
   <span class="breadcrumb-divider">
-    <svg viewBox="0 0 24 24" fill="none">
-      <path d="m9 18 6-6-6-6"/>
-    </svg>
+    <i data-lucide="chevron-right" aria-hidden="true"></i>
   </span>
 
   <span class="breadcrumb-current" aria-current="page">
@@ -68,48 +59,57 @@
 
     <section class="contact-information" aria-labelledby="contact-information-title">
       <div class="contact-information-inner">
-       
-        <h2 id="contact-information-title">Contact PR CONMIX PVT. LTD.</h2>
 
-        <div class="contact-information-grid">
-          <article class="contact-information-item">
-            <span class="contact-information-icon" aria-hidden="true">
-              <svg viewBox="0 0 20 20"><path d="M6.1 3.5 8.3 6.7 6.9 8.2a11 11 0 0 0 4.9 4.9l1.5-1.4 3.2 2.2-.5 2.4c-.1.5-.6.8-1.1.8A12.6 12.6 0 0 1 3 5.1c0-.5.3-1 .8-1.1l2.3-.5Z" /></svg>
-            </span>
-            <h3>Call Us</h3>
-            <a href="tel:+919844557731">+91 98445 57731</a>
-            <a href="tel:+919738478753">+91 97384 78753</a>
-          </article>
+        <header class="ci-header reveal">
+          <div class="ci-heading">
+            <p class="ci-eyebrow"><span aria-hidden="true"></span>Get in Touch</p>
+            <h2 id="contact-information-title">Contact PR Ventures <em>&amp;</em> PR CONMIX</h2>
+          </div>
+          <p class="ci-intro">Reach PR CONMIX for ready-mix concrete supply, call the DYULOKA line for project enquiries, or visit either office.</p>
+        </header>
 
-          <article class="contact-information-item">
-            <span class="contact-information-icon" aria-hidden="true">
-              <svg viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="11" rx="1.5" /><path d="m4 6 6 4.5L16 6" /></svg>
-            </span>
-            <h3>Email Address</h3>
-            <a href="mailto:direction@prconmix.com">direction@prconmix.com</a>
-            <a href="mailto:direction@prconmix.com">direction@prconmix.com</a>
-          </article>
+        <div class="ci-main">
+          <div class="ci-directory-list" aria-label="Phone, email and service area">
+            <article class="ci-block ci-block-call">
+              <h3 class="ci-label"><span class="ci-icon" aria-hidden="true"><i data-lucide="phone" aria-hidden="true"></i></span>Call Us</h3>
+              <ul class="ci-phones">
+                <li><a class="ci-phone" href="tel:+919844557731"><span class="ci-phone-number">+91 98445 57731</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a></li>
+                <li><a class="ci-phone" href="tel:+919738478753"><span class="ci-phone-number">+91 97384 78753</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a></li>
+                <li class="ci-phone-dyuloka"><a class="ci-phone" href="tel:+919742588833"><span class="ci-tag">DYULOKA enquiries</span><span class="ci-phone-number">+91 97425 88833</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a></li>
+              </ul>
+            </article>
 
-          <article class="contact-information-item">
-            <span class="contact-information-icon" aria-hidden="true">
-              <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" /><path d="M10 6v4l2.8 1.8" /></svg>
-            </span>
-            <h3>Service Area</h3>
-            <p>Bengaluru and surrounding areas, based on project requirements.</p>
-          </article>
+            <article class="ci-block ci-block-email">
+              <h3 class="ci-label"><span class="ci-icon" aria-hidden="true"><i data-lucide="mail" aria-hidden="true"></i></span>Email Address</h3>
+              <a class="ci-email" href="mailto:direction@prconmix.com"><span>direction@prconmix.com</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+            </article>
 
-          <article class="contact-information-item">
-            <span class="contact-information-icon" aria-hidden="true">
-              <svg viewBox="0 0 20 20"><path d="M10 17s5-4.1 5-8A5 5 0 0 0 5 9c0 3.9 5 8 5 8Z" /><circle cx="10" cy="9" r="1.7" /></svg>
-            </span>
-            <h3>Office Address</h3>
-            <p>#244 &amp; 245, Opp. Manjula Apartment, Shettigere Main Road, Airport Toll, Sadahalli Gate, Bangalore – 562157.</p>
-          </article>
+            <article class="ci-block ci-block-area">
+              <h3 class="ci-label"><span class="ci-icon" aria-hidden="true"><i data-lucide="map" aria-hidden="true"></i></span>Service Area</h3>
+              <p>Bengaluru and surrounding areas, based on project requirements.</p>
+            </article>
+          </div>
+
+          <figure class="ci-media reveal">
+            <img class="ci-media-office" src="assets/images/pr-ventures-office.png" alt="PR Ventures office reception" loading="lazy" decoding="async">
+            <img class="ci-media-truck" src="assets/images/pr-conmix-truck.jpg" alt="PR CONMIX branded concrete supply truck at a construction site" loading="lazy" decoding="async">
+          </figure>
         </div>
 
-        <div class="contact-information-images">
-          <img src="assets/images/pr-ventures-office.png" alt="PR Ventures office reception" loading="lazy" decoding="async">
-          <img class="mobile-hide-truck" src="assets/images/pr-conmix-truck.jpg" alt="PR CONMIX branded concrete supply truck at a construction site" loading="lazy" decoding="async">
+        <div class="ci-offices-grid">
+          <h3 class="ci-offices-title">Office Addresses</h3>
+          <article class="ci-office">
+            <p class="ci-office-index"><span>01</span>PR CONMIX office</p>
+            <h4>PR CONMIX PVT. LTD.</h4>
+            <address>#244 &amp; 245, Opp. Manjula Apartment, Shettigere Main Road, Airport Toll, Sadahalli Gate, Bangalore – 562157.</address>
+            <a class="ci-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=PR+CONMIX%2C+Shettigere+Main+Road%2C+Airport+Toll%2C+Sadahalli+Gate%2C+Bangalore+562157" target="_blank" rel="noopener">View on Google Maps<span class="visually-hidden"> (PR CONMIX office, opens in a new tab)</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+          </article>
+          <article class="ci-office">
+            <p class="ci-office-index"><span>02</span>PR Ventures office</p>
+            <h4>PR Ventures</h4>
+            <address>#64, 3rd Floor, 80 Feet Road, RMV 2nd Stage, Bengaluru, Karnataka 560094.</address>
+            <a class="ci-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%2364%2C+3rd+Floor%2C+80+Feet+Road%2C+RMV+2nd+Stage%2C+Bengaluru%2C+Karnataka+560094" target="_blank" rel="noopener">View on Google Maps<span class="visually-hidden"> (PR Ventures office, opens in a new tab)</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+          </article>
         </div>
       </div>
     </section>
@@ -155,13 +155,7 @@
           </div>
          <button class="contact-message-submit button-primary" type="submit">
   Send Enquiry
-  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-    <path d="M7 17L17 7M7 7h10v10"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"/>
-  </svg>
+  <i data-lucide="arrow-up-right" aria-hidden="true"></i>
 </button>
           <p class="contact-message-status" role="status" aria-live="polite"></p>
         </form>
@@ -172,12 +166,12 @@
     <div class="footer-marquee" aria-hidden="true">
       <div class="footer-marquee-track">
         <div class="footer-marquee-group">
-          <span>Building Beyond Boundaries</span><b>✳</b>
-          <span>Building Beyond Boundaries</span><b>✳</b>
+          <span>Building Beyond Boundaries</span><b><i data-lucide="asterisk" aria-hidden="true"></i></b>
+          <span>Building Beyond Boundaries</span><b><i data-lucide="asterisk" aria-hidden="true"></i></b>
         </div>
         <div class="footer-marquee-group" aria-hidden="true">
-          <span>Building Beyond Boundaries</span><b>✳</b>
-          <span>Building Beyond Boundaries</span><b>✳</b>
+          <span>Building Beyond Boundaries</span><b><i data-lucide="asterisk" aria-hidden="true"></i></b>
+          <span>Building Beyond Boundaries</span><b><i data-lucide="asterisk" aria-hidden="true"></i></b>
         </div>
       </div>
     </div>
@@ -189,54 +183,41 @@
           <small>PR Ventures<br>PR CONMIX PVT. LTD.</small>
         </div>
         <div class="footer-column">
-          <h3><i></i>Quick Links</h3>
-          <nav aria-label="Quick links">
-            <a href="index.html#top">Home</a><a href="about-us.html">About Us</a><a href="businesses.html">Our Businesses</a>
-          </nav>
-        </div>
-        <div class="footer-column">
-          <h3><i></i>Company</h3>
-          <nav aria-label="Company">
-            <a href="projects.html">Our Projects</a><a href="projects/lakeview.html">Farmland &amp; Villa Project</a><a href="contact.html">Contact Us</a>
-          </nav>
-        </div>
-        <div class="footer-column">
-          <h3><i></i>Resources</h3>
-          <nav aria-label="Resources">
-            <a href="businesses.html">PR CONMIX</a><a href="projects/dyuloka.html">DYULOKA</a><a href="contact.html">Enquiries</a>
-          </nav>
-        </div>
-        <div class="footer-column">
-          <h3><i></i>Contact</h3>
-          <nav aria-label="Contact">
-            <a href="tel:+919844557731">+91 98445 57731</a><a href="mailto:direction@prconmix.com">direction@prconmix.com</a>
-          </nav>
-        </div>
+            <h3><i></i>Quick Links</h3>
+            <nav aria-label="Quick links">
+              <a href="index.html#top">Home</a><a href="about-us.html">About Us</a><a href="businesses.html">Our Businesses</a><a href="projects.html">Our Projects</a><a href="contact.html">Contact Us</a>
+            </nav>
+          </div>
+          <div class="footer-column">
+            <h3><i></i>Our Ventures</h3>
+            <nav aria-label="Our ventures">
+              <a href="businesses.html">PR CONMIX</a><a href="projects/dyuloka.html">DYULOKA</a><a href="projects/lakeview.html">Farmland &amp; Villa Project</a>
+            </nav>
+          </div>
+          <div class="footer-column">
+            <h3><i></i>PR CONMIX</h3>
+            <nav aria-label="PR CONMIX contact">
+              <a href="tel:+919844557731">+91 98445 57731</a><a href="tel:+919738478753">+91 97384 78753</a><a href="mailto:direction@prconmix.com">direction<wbr>@prconmix.com</a>
+            </nav>
+          </div>
+          <div class="footer-column">
+            <h3><i></i>DYULOKA Enquiries</h3>
+            <nav aria-label="DYULOKA enquiries">
+              <a href="tel:+919742588833">+91 97425 88833</a>
+            </nav>
+          </div>
       </div>
     </div>
     
       
    </footer>
-
-    <a
-    href="https://wa.me/919392469442?text=Hello%20PR%20Ventures%2C%20I%20am%20interested%20in%20your%20projects."
-    class="whatsapp-float"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Chat with PR Ventures on WhatsApp"
-  >
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <path fill="currentColor" d="M16 .5C7.45.5.5 7.45.5 16c0 2.73.72 5.4 2.09 7.75L.5 31.5l7.97-2.05A15.42 15.42 0 0 0 16 31.5c8.55 0 15.5-6.95 15.5-15.5S24.55.5 16 .5Zm0 28.35c-2.35 0-4.65-.63-6.65-1.82l-.48-.28-4.74 1.22 1.23-4.62-.31-.49A12.8 12.8 0 1 1 16 28.85Zm7.03-9.59c-.38-.19-2.24-1.1-2.59-1.22-.35-.13-.6-.19-.85.19-.25.38-.98 1.22-1.2 1.47-.22.25-.44.28-.82.09-.38-.19-1.6-.59-3.05-1.88-1.13-1-1.89-2.24-2.11-2.62-.22-.38-.02-.59.17-.78.17-.17.38-.44.57-.66.19-.22.25-.38.38-.63.13-.25.06-.47-.03-.66-.1-.19-.85-2.05-1.16-2.81-.31-.74-.62-.64-.85-.65h-.73c-.25 0-.66.09-1.01.47-.35.38-1.33 1.3-1.33 3.16s1.36 3.67 1.55 3.92c.19.25 2.68 4.09 6.49 5.73.91.39 1.62.63 2.17.81.91.29 1.74.25 2.4.15.73-.11 2.24-.92 2.56-1.81.31-.89.31-1.65.22-1.81-.1-.16-.35-.25-.73-.44Z"/>
-    </svg>
-  </a>
+    <a href="https://wa.me/919392469442?text=Hello%20PR%20Ventures%2C%20I%20am%20interested%20in%20your%20projects." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat with PR Ventures on WhatsApp">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path fill="currentColor" d="M16 .5C7.45.5.5 7.45.5 16c0 2.73.72 5.4 2.09 7.75L.5 31.5l7.97-2.05A15.42 15.42 0 0 0 16 31.5c8.55 0 15.5-6.95 15.5-15.5S24.55.5 16 .5Zm0 28.35c-2.35 0-4.65-.63-6.65-1.82l-.48-.28-4.74 1.22 1.23-4.62-.31-.49A12.8 12.8 0 1 1 16 28.85Zm7.03-9.59c-.38-.19-2.24-1.1-2.59-1.22-.35-.13-.6-.19-.85.19-.25.38-.98 1.22-1.2 1.47-.22.25-.44.28-.82.09-.38-.19-1.6-.59-3.05-1.88-1.13-1-1.89-2.24-2.11-2.62-.22-.38-.02-.59.17-.78.17-.17.38-.44.57-.66.19-.22.25-.38.38-.63.13-.25.06-.47-.03-.66-.1-.19-.85-2.05-1.16-2.81-.31-.74-.62-.64-.85-.65h-.73c-.25 0-.66.09-1.01.47-.35.38-1.33 1.3-1.33 3.16s1.36 3.67 1.55 3.92c.19.25 2.68 4.09 6.49 5.73.91.39 1.62.63 2.17.81.91.29 1.74.25 2.4.15.73-.11 2.24-.92 2.56-1.81.31-.89.31-1.65.22-1.81-.1-.16-.35-.25-.73-.44Z"></path>
+        </svg>
+    </a>
   <button class="back-to-top" id="backToTop" aria-label="Back to top">
-  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M12 19V5M5 12l7-7 7 7"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"/>
-  </svg>
+  <i data-lucide="arrow-up" aria-hidden="true"></i>
 </button>
 
   <script src="js/about.js"></script>
